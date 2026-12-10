@@ -39,6 +39,7 @@ $ bal persist add --datastore mysql --module store --test-datastore h2
 |   --datastore    |   Used to indicate the preferred database client. Currently, `inmemory`, `mysql`, `mssql`, `postgresql`, `h2`, `googlesheets`, and  `redis` are supported.   |     No     |   `inmemory`    |
 |     --module     |                                        Used to indicate the persist-enabled module in which the files are generated.                                         |     No     | `<root_module>` |
 | --test-datastore | Used to indicate the preferred data store for the test cases. It can be either `inmemory` for non-SQL or `h2` for SQL, as these are the supported datastore.  |     No     |       No        |
+|  --dataservice   | Used to also generate a data service of the given protocol, `http` or `graphql`, during the package build. See [Persist data service](/learn/persist-data-service-cli-tool/). |     No     |      None       |
 
 
 The command initializes the `bal persist` feature in the project. This command will do the following,
@@ -152,6 +153,7 @@ bal persist generate --datastore mysql --module store --test-datastore h2
 |   --datastore    |  Used to indicate the preferred database client. Currently, `inmemory`, `mysql`, `mssql`, `postgresql`, `h2`, `googlesheets`, and  `redis` are supported.   |    Yes     |                |
 |     --module     |                                        Used to indicate the persist enabled module in which the files are generated.                                        |    No     | <package_name> |
 | --test-datastore | Used to indicate the preferred data store for the test cases. It can be either `inmemory` for non-SQL or `h2` for SQL, as these are the supported datastore. |     No     |       No        |
+|  --dataservice   | Used to also generate a data service of the given protocol, `http` or `graphql`, once. See [Persist data service](/learn/persist-data-service-cli-tool/). |    No     |      None      |
 
 If the module name is provided, it will generate the files under a new subdirectory with the module name like below. Otherwise, it will generate the files under the `root` directory.
 
@@ -193,6 +195,8 @@ $ bal persist pull --datastore mysql --host localhost --port 3306 --user root --
 |     --port     |                                   Used to indicate the database port                                    |    No     |     3306      |
 |     --user     |                                   Used to indicate the database user                                    |    Yes    |     None      |
 |   --database   |                                   Used to indicate the database name                                    |    Yes    |     None      |
+| --dataservice | Used to expose the pulled tables through a data service of the given protocol, `http` or `graphql`, and to add the entry of the model to the `Ballerina.toml` file. See [Persist data service](/learn/persist-data-service-cli-tool/#start-from-an-existing-database). | No | None |
+| --expose-tables | Used to expose only the given tables, as comma-separated table names. Requires `--dataservice`, unless the package already has a data service. | No | All tables |
 
 The file structure of the project after executing the command will be as follows.
 
@@ -219,7 +223,7 @@ The behaviour of the `pull` command is as follows
 - The database password is not provided as a command-line argument. The user will be prompted to enter the password.
 - If the user invokes the command while a `model.bal` file exists in the `persist` directory, it will prompt the user to confirm overwriting the existing `model.bal` file.
 - If the user introspects a database with unsupported data types, it will inform the user by giving a warning and will comment out the relevant field with the tag `[Unsupported[DATA_TYPE]]`.
-- The user must execute the `generate` command to generate the derived types and client API after running the `pull` command in order to use the client API in the project.
+- The user must execute the `generate` command to generate the derived types and client API after running the `pull` command in order to use the client API in the project. With `--dataservice`, the `pull` command also adds the entry of the model to the `Ballerina.toml` file, so `bal build` generates the client API and the data service.
 
 ## Generate migration scripts for the model definition changes [Experimental]
 

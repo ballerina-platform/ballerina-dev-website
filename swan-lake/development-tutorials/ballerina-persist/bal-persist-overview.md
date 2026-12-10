@@ -79,3 +79,9 @@ stream<Employee, error?> employees = sClient->/employees;
 ```
 
 Learn more about persist client APIs in the [Client API](/learn/persist-client-api/) section.
+
+## Data service
+
+To expose the data model as an HTTP or GraphQL API without writing a service, add the `--dataservice` option to `bal persist add`, `pull`, or `generate`. `bal persist` then generates a data service along with the client API, with filters, sorting, paging, relations, and auth scopes for each entity you expose.
+
+Learn more about it in the [Persist data service](/learn/persist-data-service-overview/) section.

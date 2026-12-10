@@ -687,9 +687,75 @@
                     ]
                 },
                 {
-                    "dirName": "Observability",
+                    "dirName": "Persist data service",
                     "level": 2,
                     "position": 7,
+                    "isDir": true,
+                    "url": "/learn/persist-data-service",
+                    "id": "persist-data-service",
+                    "subDirectories": [
+                        {
+                            "dirName": "Data service overview",
+                            "level": 3,
+                            "position": 1,
+                            "isDir": false,
+                            "url": "/learn/persist-data-service-overview",
+                            "id": "persist-data-service-overview"
+                        },
+                        {
+                            "dirName": "Data model",
+                            "level": 3,
+                            "position": 2,
+                            "isDir": false,
+                            "url": "/learn/persist-data-service-model",
+                            "id": "persist-data-service-model"
+                        },
+                        {
+                            "dirName": "CLI tool",
+                            "level": 3,
+                            "position": 3,
+                            "isDir": false,
+                            "url": "/learn/persist-data-service-cli-tool",
+                            "id": "persist-data-service-cli-tool"
+                        },
+                        {
+                            "dirName": "HTTP service",
+                            "level": 3,
+                            "position": 4,
+                            "isDir": false,
+                            "url": "/learn/persist-data-service-http",
+                            "id": "persist-data-service-http"
+                        },
+                        {
+                            "dirName": "GraphQL service",
+                            "level": 3,
+                            "position": 5,
+                            "isDir": false,
+                            "url": "/learn/persist-data-service-graphql",
+                            "id": "persist-data-service-graphql"
+                        },
+                        {
+                            "dirName": "Configuration and tuning",
+                            "level": 3,
+                            "position": 6,
+                            "isDir": false,
+                            "url": "/learn/persist-data-service-configuration",
+                            "id": "persist-data-service-configuration"
+                        },
+                        {
+                            "dirName": "Observability",
+                            "level": 3,
+                            "position": 7,
+                            "isDir": false,
+                            "url": "/learn/persist-data-service-observability",
+                            "id": "persist-data-service-observability"
+                        }
+                    ]
+                },
+                {
+                    "dirName": "Observability",
+                    "level": 2,
+                    "position": 8,
                     "isDir": true,
                     "url": "/learn/observability",
                     "id": "observability",
@@ -789,7 +855,7 @@
                 {
                     "dirName": "Java interoperability",
                     "level": 2,
-                    "position": 8,
+                    "position": 9,
                     "isDir": true,
                     "url": "/learn/java-interoperability",
                     "id": "java-interoperability",
@@ -823,7 +889,7 @@
                 {
                     "dirName": "Build a GraalVM executable",
                     "level": 2,
-                    "position": 9,
+                    "position": 10,
                     "isDir": true,
                     "url": "/learn/build-a-graalvm-executable",
                     "id": "build-a-graalvm-executable",
@@ -857,7 +923,7 @@
                 {
                     "dirName": "Reuse code with Package Repositories",
                     "level": 2,
-                    "position": 10,
+                    "position": 11,
                     "isDir": true,
                     "url": "/learn/ballerina-repositories",
                     "id": "ballerina-repositories",
@@ -917,7 +983,7 @@
                 {
                     "dirName": "Troubleshoot the runtime",
                     "level": 2,
-                    "position": 11,
+                    "position": 12,
                     "isDir": true,
                     "url": "/learn/troubleshoot-the-runtime",
                     "id": "troubleshoot-the-runtime",
@@ -943,7 +1009,7 @@
                 {
                     "dirName": "Static code analysis",
                     "level": 2,
-                    "position": 11,
+                    "position": 12,
                     "isDir": true,
                     "url": "/learn/static-code-analysis",
                     "id": "static-code-analysis",
@@ -993,7 +1059,7 @@
                 {
                     "dirName": "Developer tools",
                     "level": 2,
-                    "position": 12,
+                    "position": 13,
                     "isDir": true,
                     "url": "/learn/additional-tools",
                     "id": "additional-tools",

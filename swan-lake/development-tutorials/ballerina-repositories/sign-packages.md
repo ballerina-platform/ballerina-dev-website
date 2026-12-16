@@ -25,6 +25,8 @@ intro: Signing is optional. You sign your package with cosign (Sigstore's tool),
     $ bal pack
     ```
 
+    This creates `target/bala/<org>-<name>-<platform>-<version>.bala`. The commands on this page use `myorg-mypkg-any-1.0.0.bala`, so change it to your package's file name. For example, for `acme/util` version `0.2.0`, use `acme-util-any-0.2.0.bala`.
+
 2. Sign it.
 
     ```
@@ -84,7 +86,7 @@ GitHub proves to Sigstore which workflow is running, so you do not need a key.
               BALLERINA_CENTRAL_ACCESS_TOKEN: ${{ secrets.BALLERINA_CENTRAL_ACCESS_TOKEN }}
     ```
 
-    Change `myorg-mypkg-any-1.0.0.bala` to your package's file name, as `bal pack` creates it in `target/bala/` (`<org>-<name>-<platform>-<version>.bala`). The `--yes` flag skips cosign's confirmation prompt, since nobody is there to answer it.
+    Change `myorg-mypkg-any-1.0.0.bala` to your package's file name. The `--yes` flag skips cosign's confirmation prompt, since nobody is there to answer it.
 
     >**Tip:** If you already have a release workflow, add the `id-token: write` permission, the `cosign-installer` step, and the `cosign sign-blob` line between `bal pack` and `bal push`.
 

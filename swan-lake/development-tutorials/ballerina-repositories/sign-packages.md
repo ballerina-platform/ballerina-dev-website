@@ -12,7 +12,7 @@ intro: Signing is optional. You sign your package with cosign (Sigstore's tool),
 
 ## Prerequisites
 
-- Ballerina [next release] or later. Earlier versions push the package without the signature file.
+- Ballerina 2201.14.3 or later. Earlier versions push the package without the signature file.
 - cosign 2.4 or a later 2.x release. Newer major versions may not work with Ballerina Central yet.
     - On GitHub Actions, the `sigstore/cosign-installer` step installs it for you (see [Sign on GitHub Actions](#sign-on-github-actions)).
     - Anywhere else, download a 2.x release, for example v2.4.1, from the <a href="https://github.com/sigstore/cosign/releases/tag/v2.4.1" target="_blank">cosign releases page</a>, or run `go install github.com/sigstore/cosign/v2/cmd/cosign@v2.4.1`. The commands in the <a href="https://docs.sigstore.dev/cosign/system_config/installation/" target="_blank">Sigstore installation guide</a> install the latest version, which may be 3.x.
@@ -71,7 +71,7 @@ GitHub proves to Sigstore which workflow is running, so you do not need a key.
 
           - uses: ballerina-platform/setup-ballerina@v1
             with:
-              version: "[next release]"      # an exact version, [next release] or later
+              version: "2201.14.3"      # 2201.14.3 or later
 
           - uses: sigstore/cosign-installer@v3     # installs cosign
             with:

@@ -101,7 +101,7 @@ export default function BalAction(props) {
             <Tabs
               id="controlled-tab-example"
               activeKey={key}
-              onSelect={(k) => setKey(k)}
+              onSelect={(k) => { setKey(k); setCopied(false); setProtoCopied(false); }}
               className={styles.balActionTabs}
               justify
             >
@@ -116,9 +116,7 @@ export default function BalAction(props) {
                         </a>
                         <CopyToClipboard text={codeSamples['consuming-services']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                         </CopyToClipboard>
                       </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: consumingServices }} />
@@ -143,9 +141,7 @@ export default function BalAction(props) {
                           </a>
                           <CopyToClipboard text={codeSamples['working-with-data']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                           </CopyToClipboard>
                         </div>
                       
@@ -170,9 +166,7 @@ export default function BalAction(props) {
                         </a>
                         <CopyToClipboard text={codeSamples['restful-api']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                         </CopyToClipboard>
                       </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: restfulApi }} />
@@ -191,9 +185,7 @@ export default function BalAction(props) {
                         </a>
                         <CopyToClipboard text={codeSamples['grpc-api']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                         </CopyToClipboard>
                       </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: grpcCode1 }} />
@@ -204,9 +196,7 @@ export default function BalAction(props) {
                       <div className={styles.codeActionIcons}>
                           <CopyToClipboard text={codeSamples['grpc-api-proto']}
                               onCopy={() => protoCodeCopy()} style={{ float: "right" }}>
-                              {
-                                protoCopied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                              }
+                              <button type="button" className={styles.copyButton} aria-label={protoCopied ? "Copied" : "Copy code"}>{protoCopied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                           </CopyToClipboard>
                         </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: grpcCode2 }} />
@@ -225,9 +215,7 @@ export default function BalAction(props) {
                         </a>
                         <CopyToClipboard text={codeSamples['graphql-api']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                         </CopyToClipboard>
                       </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: graphqlApi }} />
@@ -246,9 +234,7 @@ export default function BalAction(props) {
                         </a>
                         <CopyToClipboard text={codeSamples['kafka-consumer-producer']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                         </CopyToClipboard>
                       </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: kafkaConsumer }} />
@@ -267,9 +253,7 @@ export default function BalAction(props) {
                         </a>
                         <CopyToClipboard text={codeSamples['working-with-databases']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                         </CopyToClipboard>
                       </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: workingWithDataBases }} />
@@ -288,9 +272,7 @@ export default function BalAction(props) {
                         </a>
                         <CopyToClipboard text={codeSamples['working-with-llms']}
                             onCopy={() => codeCopy()} style={{ float: "right", marginLeft:'5px' }}>
-                            {
-                              copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />
-                            }
+                            <button type="button" className={styles.copyButton} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <FaCheck style={{ color: "20b6b0" }} title="Copied" /> : <FaRegCopy title="Copy" />}</button>
                         </CopyToClipboard>
                       </div>
                       <div className="highlight" dangerouslySetInnerHTML={{ __html: workingWithLlms }} />

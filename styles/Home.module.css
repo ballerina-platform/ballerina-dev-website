@@ -19,6 +19,11 @@
   padding-bottom: 3rem;
 }
 
+/* Matches the bottom spacing of the other blades. */
+.homeVideos {
+  padding-bottom: 6rem;
+}
+
 .home h2, .homeBalAction h2, .homeWhyBal h2, .homeIntegration h2,
 .homeVideos h2, .homeEvents h2, .homeArticles h2, .homeUsers h2 {
   font-size: 32px;
@@ -42,3 +47,22 @@
 
 
 
+
+.skipLink:focus {
+  position: fixed !important;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: #ffffff;
+  color: #1f2a28;
+  font-weight: 600;
+  border: 2px solid #167d7a;
+  border-radius: 2px;
+  outline: 3px solid #20b6b0;
+  outline-offset: 2px;
+}
+
+.mainContent:focus {
+  outline: none;
+}

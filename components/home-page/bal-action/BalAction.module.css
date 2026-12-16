@@ -8,7 +8,7 @@
 }
 
 .balActionTabs li button {
-    color: #20b6b0;
+    color: #107b77;
     cursor: default;
     background: #f5f5f5;
     border: 1px #c7c7c7 solid !important;
@@ -113,4 +113,13 @@
     display: block;
     clear: both;
     text-align: right;
+}
+
+.copyButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  line-height: 1;
+  cursor: pointer;
 }

@@ -20,6 +20,8 @@ import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import { Row, Stack } from 'react-bootstrap';
 
+import styles from '../styles/Home.module.css';
+
 
 export default function Layout({ children }) {
   const TopNav = dynamic(() => import('../components/common/top-nav/TopNav'), { ssr: false });
@@ -83,21 +85,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.setAttributeNode(d.createAtt
       </Head>
       <Meta />
       <Stack gap={0} className='main-wrapper home'>
-        <TopNav
-          launcher='home'
-          announcement={{
-            text: 'Introducing Ballerina Nutcracker — a native interpreter.',
-            href: '/nutcracker/',
-            cta: 'Learn more',
-          }}
-        />
-        <div className='wrap-page-content'>
+        <a href="#main" className={`visually-hidden-focusable ${styles.skipLink}`}>Skip to content</a>
+        {/* display: contents keeps the sticky nav working inside the header landmark. */}
+        <header style={{ display: 'contents' }}>
+          <TopNav
+            launcher='home'
+            announcement={{
+              text: 'Introducing Ballerina Nutcracker — a native interpreter.',
+              href: '/nutcracker/',
+              cta: 'Learn more',
+            }}
+          />
+        </header>
+        <main id="main" tabIndex={-1} className={`wrap-page-content ${styles.mainContent}`}>
           <Row className='contentRow'>
             {children}
           </Row>
-        </div>
+        </main>
 
-        <Footer />
+        <footer>
+          <Footer />
+        </footer>
 
       </Stack>
 

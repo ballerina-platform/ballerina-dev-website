@@ -1,0 +1,71 @@
+.card {
+    background: #2c2c2c;
+    border: 1px solid #555;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: #e6e6e6;
+    width: 100%;
+}
+
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #555;
+}
+
+.file {
+    color: #b8b8b8;
+}
+
+pre.code {
+    font: inherit;
+    margin: 0;
+    padding: 16px;
+    overflow: visible;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #e6e6e6;
+}
+
+pre.code:focus-visible {
+    outline: 2px solid #20b6b0;
+    outline-offset: -2px;
+}
+
+/* A wrapped line continues past its own indentation (set per line as --indent). */
+.line {
+    display: block;
+    min-height: 1.5em;
+    padding-left: var(--indent, 4ch);
+    text-indent: calc(-1 * var(--indent, 4ch));
+}
+
+/* Token colors for highlightLine on the dark card. */
+
+.comment {
+    color: #a8adb3;
+}
+
+.string {
+    color: #8fe3da;
+}
+
+.annotation {
+    color: #d2a8ff;
+}
+
+.type {
+    color: #20b6b0;
+}
+
+.keyword {
+    color: #ff8a80;
+}

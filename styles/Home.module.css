@@ -4,16 +4,16 @@
 }
 
 /* Sections alternate white and grey in page order. */
-.homeIntegration, .homeBalForAi, .homeWhyBal, .homeEvents {
+.homeIntegration, .homeWhatYouCanBuild, .homeBalForAi, .homeBalAction, .homeEvents {
   background: #fff;
 }
 
-.homeIntegrationGap, .homeBalForIntegration, .homeAiCoding, .homeBalAction {
+.homeIntegrationGap, .homeWhyBal, .homeBalForIntegration, .homeAiCoding {
   background: #f5f5f5;
 }
 
 .homeGetStarted {
-  background: #fff;
+  background: #f5f5f5;
   border-top: 1px solid #dfe5e3;
   border-bottom: 1px solid #dfe5e3;
 }

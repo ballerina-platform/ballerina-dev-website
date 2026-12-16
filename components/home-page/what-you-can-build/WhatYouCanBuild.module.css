@@ -1,0 +1,72 @@
+.layout {
+  padding: 5rem 0;
+  row-gap: 2.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 .9rem;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #167d7a;
+}
+
+h2.heading {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1f2a28;
+  scroll-margin-top: 65px;
+}
+
+/* Open list: icon chips and text with no boxes, so it doesn't echo the ruled grid above. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1f2a28;
+}
+
+.item p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #4a5552;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  font-size: 20px;
+  color: #167d7a;
+  background-color: #e7f3f0;
+  border-radius: 10px;
+}
+
+@media (max-width: 767px) {
+  .layout { padding: 3.5rem 0 4rem; }
+  h2.heading { font-size: 2rem; }
+}
+
+@media (max-width: 575px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}

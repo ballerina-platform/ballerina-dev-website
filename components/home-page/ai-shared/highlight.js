@@ -26,19 +26,20 @@ const TOKEN = new RegExp([
   '("[^"]*")',                                              // 2 string
   '(@[a-z]\\w*:\\w+)',                                      // 3 annotation
   '(\\b[a-z]\\w*:[A-Z]\\w*\\b|\\b[A-Z][a-z]\\w*\\b)',        // 4 type
-  '\\b(public|class|function|isolated|returns|resource|service|on|new|final|check|return|if|is|string|error|remote|private|type|record|foreach|in|from|where|select|transaction|commit|worker|wait)\\b', // 5 keyword
+  '\\b(public|class|function|isolated|returns|resource|service|on|new|final|check|return|if|is|string|error|remote|private|type|record|foreach|in|from|where|select|transaction|commit|worker|wait|import|configurable|var|table|json|xml|decimal|int|boolean|readonly|group\\s+by|key(?=\\())\\b', // 5 keyword
 ].join('|'), 'g');
 
-const CLASS = [null, styles.comment, styles.string, styles.annotation, styles.type, styles.keyword];
+const KINDS = [null, 'comment', 'string', 'annotation', 'type', 'keyword'];
 
-// Highlights one line of Ballerina source into React nodes.
-export function highlightLine(line) {
+// Highlights one line of Ballerina source into React nodes. `theme` maps each token kind
+// to a class name; the default is the light theme of the home page code panels.
+export function highlightLine(line, theme = styles) {
   const parts = [];
   let last = 0;
   for (const m of line.matchAll(TOKEN)) {
     if (m.index > last) parts.push(line.slice(last, m.index));
     const group = m.findIndex((g, i) => i > 0 && g !== undefined);
-    parts.push(<span key={m.index} className={CLASS[group]}>{m[0]}</span>);
+    parts.push(<span key={m.index} className={theme[KINDS[group]]}>{m[0]}</span>);
     last = m.index + m[0].length;
   }
   parts.push(line.slice(last));

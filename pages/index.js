@@ -23,6 +23,7 @@ import { Col, Row } from 'react-bootstrap';
 import Layout from '../layouts/LayoutHome';
 import Intro from '../components/home-page/intro/Intro';
 import WhyBal from '../components/home-page/why-bal/WhyBal';
+import WhatYouCanBuild from '../components/home-page/what-you-can-build/WhatYouCanBuild';
 import Events from '../components/home-page/events/Events';
 import IntegrationGap from '../components/home-page/integration-gap/IntegrationGap';
 import Integration from '../components/home-page/integration/Integration';
@@ -137,6 +138,14 @@ export default function Home({ samples, codeSamples }) {
           <Integration getLink={getLink} />
         </Row>
 
+        <Row className={styles.homeWhyBal}>
+          <WhyBal getLink={getLink} />
+        </Row>
+
+        <Row className={styles.homeWhatYouCanBuild}>
+          <WhatYouCanBuild getLink={getLink} />
+        </Row>
+
         <Row className={styles.homeBalForIntegration}>
           <BalForIntegration getLink={getLink} />
         </Row>
@@ -147,10 +156,6 @@ export default function Home({ samples, codeSamples }) {
 
         <Row className={styles.homeAiCoding}>
           <AiCoding getLink={getLink} />
-        </Row>
-
-        <Row className={styles.homeWhyBal}>
-          <WhyBal getLink={getLink} />
         </Row>
 
         <Row className={styles.homeBalAction}>

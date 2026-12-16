@@ -20,7 +20,7 @@ import * as React from 'react';
 import { Row, Col, Container } from 'react-bootstrap';
 
 import { prefix } from '../../../utils/prefix';
-import CodeDiagramCard from './CodeDiagramCard';
+import HeroSamples from './HeroSamples';
 import styles from './Intro.module.css';
 
 // External links open in a new tab; the label says so.
@@ -71,7 +71,7 @@ export default function Intro() {
           </Col>
 
           <Col xs={12} sm={12} md={12} lg={6} className={styles.cardCol}>
-            <CodeDiagramCard />
+            <HeroSamples />
           </Col>
         </Row>
 

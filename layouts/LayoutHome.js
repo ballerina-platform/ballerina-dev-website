@@ -34,7 +34,7 @@ export default function Layout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>The Ballerina programming language</title>
 
-        <meta name="description" content="Ballerina is an open-source programming language for integrations and agents, with networking, data, and reliability built into the language."></meta>
+        <meta name="description" content="Ballerina is an open-source programming language for the cloud that makes it easier to use, combine and create network services."></meta>
 
         {/* Google Tag Manager */}
         <script
@@ -70,14 +70,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.setAttributeNode(d.createAtt
         {/* <!--FB--> */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="The Ballerina programming language" />
-        <meta property="og:description" content="Ballerina is an open-source programming language for integrations and agents, with networking, data, and reliability built into the language." />
+        <meta property="og:description" content="A programming language for the cloud that makes it easier to use, combine, and create network services." />
 
         {/* <!--LINKED IN  --> */}
-        <meta property="og:description" content="Ballerina is an open-source programming language for integrations and agents, with networking, data, and reliability built into the language." />
+        <meta property="og:description" content="A programming language for the cloud that makes it easier to use, combine, and create network services." />
 
         {/* <!--TWITTER--> */}
-        <meta name="twitter:description" content="Ballerina is an open-source programming language for integrations and agents, with networking, data, and reliability built into the language." />
-        <meta name="twitter:text:description" content="Ballerina is an open-source programming language for integrations and agents, with networking, data, and reliability built into the language." />
+        <meta name="twitter:description" content="A programming language for the cloud that makes it easier to use, combine, and create network services." />
+        <meta name="twitter:text:description" content="A programming language for the cloud that makes it easier to use, combine, and create network services." />
 
         {/* CookiePro Cookies Consent Notice start for ballerina.io */}
         <script src="https://cookie-cdn.cookiepro.com/scripttemplates/otSDKStub.js" type="text/javascript" charSet="UTF-8" data-domain-script="630ad396-5fd5-4745-92ae-2765dc8841ee" defer />

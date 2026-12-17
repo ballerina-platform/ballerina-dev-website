@@ -163,3 +163,29 @@ a.videoImage img:hover {
     }
   }
 }
+
+/* Reset native button styles so the video launcher looks like the old link. */
+button.videoLink {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* Centre the play icon on the thumbnail inside the button. */
+button.videoLink {
+  position: relative;
+  height: auto;
+  line-height: 0;
+}
+
+/* !important beats the old percentage offsets in the media queries above. */
+button.videoLink .videoPlayButton {
+  position: absolute;
+  top: 50% !important;
+  left: 50% !important;
+}

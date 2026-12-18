@@ -43,8 +43,8 @@ The conforming implementation of the specification is released and included in t
    * 6.2. [Masked string function](#62-masked-string-function)
    * 6.3. [Type-based masking](#63-type-based-masking)
 7. [Static Code Rules](#7-static-code-rules)
-   * 7.1. [Potentially-sensitive configurable variables are logged](#71-potentially-sensitive-configurable-variables-are-logged)
-   * 7.2. [Avoid writing log files to world-writable directories](#72-avoid-writing-log-files-to-world-writable-directories)
+   * 7.1. [Configurable variables that may hold secrets should not be logged](#71-configurable-variables-that-may-hold-secrets-should-not-be-logged)
+   * 7.2. [Log files should not be written to world-writable directories](#72-log-files-should-not-be-written-to-world-writable-directories)
 
 ## 1. Overview
 
@@ -732,10 +732,10 @@ The following static code rules are applied to the Log module.
 
 | Id              | Kind          | Description                                                                                                 |
 |-----------------|---------------|---------------------------------------------------------------------------------------------------------------|
-| ballerina/log:1 | VULNERABILITY | [Potentially-sensitive configurable variables are logged](#71-potentially-sensitive-configurable-variables-are-logged) |
-| ballerina/log:2 | VULNERABILITY | [Avoid writing log files to world-writable directories](#72-avoid-writing-log-files-to-world-writable-directories) |
+| ballerina/log:1 | VULNERABILITY | [Configurable variables that may hold secrets should not be logged](#71-configurable-variables-that-may-hold-secrets-should-not-be-logged) |
+| ballerina/log:2 | VULNERABILITY | [Log files should not be written to world-writable directories](#72-log-files-should-not-be-written-to-world-writable-directories) |
 
-### 7.1. Potentially-sensitive configurable variables are logged
+### 7.1. Configurable variables that may hold secrets should not be logged
 
 A configurable variable passed to a log statement is written into the log store.
 
@@ -797,7 +797,7 @@ function maskString(string value) returns string {
 - [CWE-532: Insertion of Sensitive Information into Log File](https://cwe.mitre.org/data/definitions/532.html)
 - [OWASP Top 10:2025 A09 Security Logging and Alerting Failures](https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/)
 
-### 7.2. Avoid writing log files to world-writable directories
+### 7.2. Log files should not be written to world-writable directories
 
 A log file placed in a shared temporary directory can be read, and pre-created, by any local account.
 

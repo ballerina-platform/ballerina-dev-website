@@ -4331,7 +4331,7 @@ In this example, caching is enabled at the operation level. Therefore, the field
 
 #### 10.7.2 Document Caching
 
-The Ballerina GraphQL module supports server-side document caching, which can be enabled through service configuration. The Ballerina cache module manages the cache internally using a single in-memory cache table. The GraphQL engine automatically generates cache keys by hashing the document. Before hashing, the engine normalizes the document by removing unnecessary elements such as whitespace, new lines, and comments while preserving its logical structure. This ensures consistent cache keys for equivalent queries, regardless of formatting differences.
+The Ballerina GraphQL module supports server-side document caching, which can be enabled through service configuration. The Ballerina cache module manages the cache internally using a single in-memory cache table. The GraphQL engine automatically generates cache keys by hashing the document with SHA-256. Before hashing, the engine normalizes the document by removing unnecessary elements such as whitespace, commas, new lines, and comments while preserving its logical structure. This ensures consistent cache keys for equivalent queries, regardless of formatting differences. Each document takes one cache entry, and the key has a fixed length however large the document is.
 
 The internal cache table uses an LRU eviction policy, and cache entries remain valid until they are evicted by the LRU policy. Once the cache hits, it skips the document parsing process. When every variable of a validated operation is an `Int`, `String` or `Boolean` used directly as a field argument, a later request for the same operation with variable values of the same kinds also skips validation.
 

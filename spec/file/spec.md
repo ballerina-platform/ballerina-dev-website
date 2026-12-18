@@ -44,7 +44,7 @@ The conforming implementation of the specification is released and included in t
    * 5.1. [Service](#51-service)
    * 5.2. [Post-Processing Actions](#52-post-processing-actions)
 6. [Static Code Rules](#6-static-code-rules)
-   * 6.1. [Avoid using publicly writable directories for file operations without proper access controls](#61-avoid-using-publicly-writable-directories-for-file-operations-without-proper-access-controls)
+   * 6.1. [Publicly writable directories should not be used for file operations](#61-publicly-writable-directories-should-not-be-used-for-file-operations)
    * 6.2. [File function calls should not be vulnerable to path injection attacks](#62-file-function-calls-should-not-be-vulnerable-to-path-injection-attacks)
 7. [Observability](#7-observability)
    * 7.1. [Metrics](#71-metrics)
@@ -330,10 +330,10 @@ The following static code rules are applied to the File module.
 
 | Id               | Kind          | Description                                                                                                                                                                                     |
 |------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ballerina/file:1 | VULNERABILITY | [Avoid using publicly writable directories for file operations without proper access controls](#61-avoid-using-publicly-writable-directories-for-file-operations-without-proper-access-controls) |
+| ballerina/file:1 | VULNERABILITY | [Publicly writable directories should not be used for file operations](#61-publicly-writable-directories-should-not-be-used-for-file-operations) |
 | ballerina/file:2 | VULNERABILITY | [File function calls should not be vulnerable to path injection attacks](#62-file-function-calls-should-not-be-vulnerable-to-path-injection-attacks)                                             |
 
-### 6.1. Avoid using publicly writable directories for file operations without proper access controls
+### 6.1. Publicly writable directories should not be used for file operations
 
 A file operation that targets a publicly writable directory, such as the system temporary directory, exposes the file to every local account.
 

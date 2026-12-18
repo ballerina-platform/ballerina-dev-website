@@ -142,12 +142,12 @@ The following static code rules are applied to the OS module.
 
 | Id             | Kind          | Description                                                                                                                                                       |
 |----------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ballerina/os:1 | VULNERABILITY | [Avoid constructing system command arguments from user input without proper sanitization](#51-avoid-constructing-system-command-arguments-from-user-input-without-proper-sanitization) |
-| ballerina/os:2 | VULNERABILITY | [Avoid constructing environment variables from user input without proper sanitization](#52-avoid-constructing-environment-variables-from-user-input-without-proper-sanitization) |
-| ballerina/os:3 | VULNERABILITY | [Avoid executing commands through a shell interpreter](#53-avoid-executing-commands-through-a-shell-interpreter)                                                   |
-| ballerina/os:4 | VULNERABILITY | [Avoid executing commands resolved through the PATH environment variable](#54-avoid-executing-commands-resolved-through-the-path-environment-variable)             |
+| ballerina/os:1 | VULNERABILITY | [System command arguments should not be built from unvalidated user input](#51-system-command-arguments-should-not-be-built-from-unvalidated-user-input) |
+| ballerina/os:2 | VULNERABILITY | [Environment variables should not be set from unvalidated user input](#52-environment-variables-should-not-be-set-from-unvalidated-user-input) |
+| ballerina/os:3 | VULNERABILITY | [Commands should not be run through a shell interpreter](#53-commands-should-not-be-run-through-a-shell-interpreter)                                                   |
+| ballerina/os:4 | VULNERABILITY | [Executables should not be resolved through the "PATH" environment variable](#54-executables-should-not-be-resolved-through-the-path-environment-variable)             |
 
-### 5.1. Avoid constructing system command arguments from user input without proper sanitization
+### 5.1. System command arguments should not be built from unvalidated user input
 
 An argument the caller controls changes what an executed command does.
 
@@ -195,7 +195,7 @@ public function listDirectory(string userInput) returns os:Process|error {
 - [CWE-88: Improper Neutralization of Argument Delimiters in a Command](https://cwe.mitre.org/data/definitions/88.html)
 - [OWASP Top 10:2025 A05 Injection](https://owasp.org/Top10/2025/A05_2025-Injection/)
 
-### 5.2. Avoid constructing environment variables from user input without proper sanitization
+### 5.2. Environment variables should not be set from unvalidated user input
 
 An environment variable set from untrusted input changes the behaviour of every process started afterwards.
 
@@ -229,7 +229,7 @@ public function configure(string userInput) returns os:Error? {
 **Compliant code:**
 
 ```ballerina
-public function configure(string userInput) returns os:Error? {
+public function configure(string userInput) returns error? {
     if !["production", "staging"].some(mode => mode == userInput) {
         return error("unknown mode");
     }
@@ -244,7 +244,7 @@ public function configure(string userInput) returns os:Error? {
 - [OWASP Top 10:2025 A02 Security Misconfiguration](https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/)
 - [OWASP Top 10:2025 A06 Insecure Design](https://owasp.org/Top10/2025/A06_2025-Insecure_Design/)
 
-### 5.3. Avoid executing commands through a shell interpreter
+### 5.3. Commands should not be run through a shell interpreter
 
 Running `sh -c` gives up the separation between a command and its arguments.
 
@@ -290,7 +290,7 @@ public function countFiles() returns os:Process|error {
 - [CWE-78: Improper Neutralization of Special Elements used in an OS Command](https://cwe.mitre.org/data/definitions/78.html)
 - [OWASP Top 10:2025 A05 Injection](https://owasp.org/Top10/2025/A05_2025-Injection/)
 
-### 5.4. Avoid executing commands resolved through the PATH environment variable
+### 5.4. Executables should not be resolved through the "PATH" environment variable
 
 An executable named without a path is chosen by the environment rather than by the code.
 

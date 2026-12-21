@@ -43,13 +43,13 @@ The conforming implementation of the specification is released and included in t
             * 5.2.2.1. [Bearer Token](#5221-bearer-token)
             * 5.2.2.2. [Self-Signed JWT](#5222-self-signed-jwt)
 6. [Static Code Rules](#6-static-code-rules)
-    * 6.1. [Avoid using weak cipher algorithms when signing and verifying JWTs](#61-avoid-using-weak-cipher-algorithms-when-signing-and-verifying-jwts)
-    * 6.2. [Avoid validating JSON Web Tokens without a signature configuration](#62-avoid-validating-json-web-tokens-without-a-signature-configuration)
-    * 6.3. [Avoid validating JSON Web Tokens without checking the issuer and the audience](#63-avoid-validating-json-web-tokens-without-checking-the-issuer-and-the-audience)
-    * 6.4. [Avoid issuing JSON Web Tokens with a long expiry time](#64-avoid-issuing-json-web-tokens-with-a-long-expiry-time)
-    * 6.5. [Avoid validating JSON Web Tokens with a large clock skew](#65-avoid-validating-json-web-tokens-with-a-large-clock-skew)
-    * 6.6. [Avoid disabling TLS validation on the JWKS endpoint client](#66-avoid-disabling-tls-validation-on-the-jwks-endpoint-client)
-    * 6.7. [Avoid decoding JSON Web Tokens without verifying them](#67-avoid-decoding-json-web-tokens-without-verifying-them)
+    * 6.1. [JSON Web Tokens should not be signed or verified with weak algorithms](#61-json-web-tokens-should-not-be-signed-or-verified-with-weak-algorithms)
+    * 6.2. [JSON Web Tokens should not be validated without a signature configuration](#62-json-web-tokens-should-not-be-validated-without-a-signature-configuration)
+    * 6.3. [JSON Web Tokens should be validated against the expected issuer and audience](#63-json-web-tokens-should-be-validated-against-the-expected-issuer-and-audience)
+    * 6.4. [JSON Web Tokens should not be issued with a long expiry time](#64-json-web-tokens-should-not-be-issued-with-a-long-expiry-time)
+    * 6.5. [JSON Web Tokens should not be validated with a large clock skew](#65-json-web-tokens-should-not-be-validated-with-a-large-clock-skew)
+    * 6.6. [TLS validation should not be disabled on the JWKS endpoint client](#66-tls-validation-should-not-be-disabled-on-the-jwks-endpoint-client)
+    * 6.7. [JSON Web Tokens should not be decoded without being verified](#67-json-web-tokens-should-not-be-decoded-without-being-verified)
 
 ## 1. Overview
 This specification elaborates on JWT Auth authentication and authorization for all the Ballerina listeners and
@@ -491,17 +491,17 @@ The following static code rules are applied to the JWT module.
 
 | Id              | Kind          | Description                                                                                                       |
 |-----------------|---------------|---------------------------------------------------------------------------------------------------------------------|
-| ballerina/jwt:1 | VULNERABILITY | [Avoid using weak cipher algorithms when signing and verifying JWTs](#61-avoid-using-weak-cipher-algorithms-when-signing-and-verifying-jwts) |
-| ballerina/jwt:2 | VULNERABILITY | [Avoid validating JSON Web Tokens without a signature configuration](#62-avoid-validating-json-web-tokens-without-a-signature-configuration) |
-| ballerina/jwt:3 | VULNERABILITY | [Avoid validating JSON Web Tokens without checking the issuer and the audience](#63-avoid-validating-json-web-tokens-without-checking-the-issuer-and-the-audience) |
-| ballerina/jwt:4 | VULNERABILITY | [Avoid issuing JSON Web Tokens with a long expiry time](#64-avoid-issuing-json-web-tokens-with-a-long-expiry-time) |
-| ballerina/jwt:5 | VULNERABILITY | [Avoid validating JSON Web Tokens with a large clock skew](#65-avoid-validating-json-web-tokens-with-a-large-clock-skew) |
-| ballerina/jwt:6 | VULNERABILITY | [Avoid disabling TLS validation on the JWKS endpoint client](#66-avoid-disabling-tls-validation-on-the-jwks-endpoint-client) |
-| ballerina/jwt:7 | VULNERABILITY | [Avoid decoding JSON Web Tokens without verifying them](#67-avoid-decoding-json-web-tokens-without-verifying-them) |
+| ballerina/jwt:1 | VULNERABILITY | [JSON Web Tokens should not be signed or verified with weak algorithms](#61-json-web-tokens-should-not-be-signed-or-verified-with-weak-algorithms) |
+| ballerina/jwt:2 | VULNERABILITY | [JSON Web Tokens should not be validated without a signature configuration](#62-json-web-tokens-should-not-be-validated-without-a-signature-configuration) |
+| ballerina/jwt:3 | VULNERABILITY | [JSON Web Tokens should be validated against the expected issuer and audience](#63-json-web-tokens-should-be-validated-against-the-expected-issuer-and-audience) |
+| ballerina/jwt:4 | VULNERABILITY | [JSON Web Tokens should not be issued with a long expiry time](#64-json-web-tokens-should-not-be-issued-with-a-long-expiry-time) |
+| ballerina/jwt:5 | VULNERABILITY | [JSON Web Tokens should not be validated with a large clock skew](#65-json-web-tokens-should-not-be-validated-with-a-large-clock-skew) |
+| ballerina/jwt:6 | VULNERABILITY | [TLS validation should not be disabled on the JWKS endpoint client](#66-tls-validation-should-not-be-disabled-on-the-jwks-endpoint-client) |
+| ballerina/jwt:7 | VULNERABILITY | [JSON Web Tokens should not be decoded without being verified](#67-json-web-tokens-should-not-be-decoded-without-being-verified) |
 
 The fields of `jwt:ValidatorConfig` that decide what is verified — `signatureConfig`, `issuer` and `audience` — are all optional, and each one left out removes that check rather than falling back to a safe value. That is what makes an incomplete configuration look like a working one: the code calls `jwt:validate` and reads the claims, while the token was never held to the property the caller assumes it was. The remaining fields configure behaviour rather than verification, and omitting them takes the documented defaults.
 
-### 6.1. Avoid using weak cipher algorithms when signing and verifying JWTs
+### 6.1. JSON Web Tokens should not be signed or verified with weak algorithms
 
 Signing with `NONE` produces a token that carries no signature at all.
 
@@ -555,7 +555,7 @@ string token = check jwt:issue({
 - [CWE-347: Improper Verification of Cryptographic Signature](https://cwe.mitre.org/data/definitions/347.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 6.2. Avoid validating JSON Web Tokens without a signature configuration
+### 6.2. JSON Web Tokens should not be validated without a signature configuration
 
 A validator with no `signatureConfig` never checks the signature.
 
@@ -604,7 +604,7 @@ jwt:Payload payload = check jwt:validate(token, {
 - [CWE-347: Improper Verification of Cryptographic Signature](https://cwe.mitre.org/data/definitions/347.html)
 - [OWASP Top 10:2025 A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)
 
-### 6.3. Avoid validating JSON Web Tokens without checking the issuer and the audience
+### 6.3. JSON Web Tokens should be validated against the expected issuer and audience
 
 A verified signature does not say the token was meant for this service.
 
@@ -655,7 +655,7 @@ jwt:Payload payload = check jwt:validate(token, {
 - [CWE-863: Incorrect Authorization](https://cwe.mitre.org/data/definitions/863.html)
 - [OWASP Top 10:2025 A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)
 
-### 6.4. Avoid issuing JSON Web Tokens with a long expiry time
+### 6.4. JSON Web Tokens should not be issued with a long expiry time
 
 A token cannot be withdrawn once issued, so its lifetime is the window an attacker keeps.
 
@@ -711,7 +711,7 @@ string token = check jwt:issue({
 - [CWE-613: Insufficient Session Expiration](https://cwe.mitre.org/data/definitions/613.html)
 - [OWASP Top 10:2025 A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)
 
-### 6.5. Avoid validating JSON Web Tokens with a large clock skew
+### 6.5. JSON Web Tokens should not be validated with a large clock skew
 
 Skew extends the lifetime of every token the service accepts.
 
@@ -761,7 +761,7 @@ jwt:Payload payload = check jwt:validate(token, {
 - [CWE-613: Insufficient Session Expiration](https://cwe.mitre.org/data/definitions/613.html)
 - [OWASP Top 10:2025 A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)
 
-### 6.6. Avoid disabling TLS validation on the JWKS endpoint client
+### 6.6. TLS validation should not be disabled on the JWKS endpoint client
 
 The signing keys are fetched over that client, so its trust decides every signature check.
 
@@ -823,7 +823,7 @@ jwt:Payload payload = check jwt:validate(token, {
 - [CWE-295: Improper Certificate Validation](https://cwe.mitre.org/data/definitions/295.html)
 - [OWASP Top 10:2025 A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)
 
-### 6.7. Avoid decoding JSON Web Tokens without verifying them
+### 6.7. JSON Web Tokens should not be decoded without being verified
 
 `jwt:decode` returns the claims without checking anything.
 

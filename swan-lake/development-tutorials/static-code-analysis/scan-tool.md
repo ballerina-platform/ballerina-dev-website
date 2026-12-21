@@ -53,10 +53,12 @@ Running Scans
     },
     "rule": {
       "id": "ballerina:1",
-      "name": "Avoid checkpanic",
+      "name": "\"checkpanic\" should not be used",
       "severity": "LOW",
       ...
     },
+    "message": "`checkpanic` panics if `parseCount(\"12\")` returns an error.",
+    "hint": "Use `check` to return the error to the caller, or handle the error explicitly, instead of `checkpanic`.",
     ...
   }
 ]
@@ -70,8 +72,8 @@ View scan results at:
 The scan compiles and analyzes every `.bal` file in the package, prints the issues it finds, and saves them to
 `target/report/scan_results.json`. Only the issues are written to standard output, so `bal scan > issues.json` saves
 valid JSON, unless a platform plugin starts a process that inherits standard output and prints to it. Everything else,
-such as progress messages, warnings, the issue summary, the report path, and anything printed by compiler plugins or
-platform plugins, is written to standard error. For every option the command accepts, see
+such as build tool output, progress messages, warnings, the issue summary, the report paths, and anything printed by
+compiler plugins or platform plugins, is written to standard error. For every option the command accepts, see
 [Command syntax and options](/learn/scan-tool-configuration/#command-syntax-and-options).
 
 The scan exits with code `0` even when it finds issues. To make it fail on findings, for example, to stop a CI
@@ -85,15 +87,20 @@ issues are left out of the printed results and counted separately in the summary
 
 - The saved report also contains the suppressed issues, each marked with a `suppressions` entry.
 - `--list-rules` prints its rule table to standard output.
-- When the scan fails before reporting, for example, on a compilation error, a missing `Dependencies.toml`, an unmet
-  suppression requirement, or a platform that is not declared or cannot be loaded, no issues are printed and a
-  redirected file can be empty. The exit code alone does not show whether results were written: a tripped gate, or a
-  platform that fails while it receives the results, also exits with code `1`, but only after the results are printed
-  and saved. See [Exit codes](/learn/scan-tool-configuration/#exit-codes).
+- The issues are listed in the same order in every run and every output: by file path, then by start line, start
+  column, end line, and end column, then by rule ID. In a workspace, the files of every package are sorted together by
+  their path from the workspace root.
+- When the scan fails before reporting, for example, on a compilation error, a missing or out-of-date
+  `Dependencies.toml`, a build tool that fails, an unmet suppression requirement, or a platform that is not declared or
+  cannot be loaded, no issues are printed and a redirected file can be empty. The exit code alone does not show whether
+  results were written: a tripped gate, or a platform that fails while it receives the results, also exits with code
+  `1`, but only after the results are printed and saved. See
+  [Exit codes](/learn/scan-tool-configuration/#exit-codes).
 
 ## Choose what to scan
 
-By default, `bal scan` analyzes the package in the current directory. To analyze another package, pass its path:
+By default, `bal scan` analyzes the package or workspace in the current directory. To analyze another package, pass
+its path:
 
 ```
 $ bal scan mypackage
@@ -114,11 +121,26 @@ To analyze a workspace, run `bal scan` in the workspace root or pass its path. T
 dependencies and analyzes each package in dependency order. The issues of every package are printed as one document,
 and empty packages are skipped with a warning.
 
+To analyze a single package of a workspace, run `bal scan` in the root of that package or pass its path. As with
+`bal build`, only that package is scanned: the packages of the workspace that it imports are resolved from the
+workspace, and the package is reported on its own, with its results in its own `target/report`.
+
+> **Note:** A path that starts with a dash, such as `-mypkg`, is read as an option. Write it after `--`, as in
+> `bal scan -- -mypkg`.
+
 ### Dependency resolution
 
-The scan uses the dependency versions locked in `Dependencies.toml` and does not update the file. A package without
-`Dependencies.toml` cannot be scanned, in the command line or the editor, and its rules are not listed either: the scan
-fails with exit code `1`. Run `bal build` first to lock its dependencies.
+The scan uses the dependency versions locked in `Dependencies.toml`, as `bal build --locking-mode=hard` does, and does
+not update the file. A package without `Dependencies.toml` cannot be scanned, in the command line or the editor, and
+its rules are not listed either: the scan fails with exit code `1`. Run `bal build` first to lock its dependencies.
+
+A package whose `Dependencies.toml` is out of date is not scanned either. The file is out of date when `bal build`
+would lock a dependency that the package uses differently, such as a dependency it does not lock, one locked at
+another version, or one locked with another scope. The error names each such dependency. Run `bal build`, or
+`bal pack` for a library, to update the file.
+
+A package that imports a module of a package that cannot be resolved fails the scan with an error that lists each
+such import.
 
 > **Note:** In a workspace, each package needs its own `Dependencies.toml`, and one unlocked package fails the whole
 > run.
@@ -126,16 +148,44 @@ fails with exit code `1`. Run `bal build` first to lock its dependencies.
 The exception is the analyzers in the `[[analyzer]]` table of `Scan.toml`: they are not dependencies of the package, so
 the scan resolves them itself. See [Settings only in Scan.toml](/learn/scan-tool-configuration/#settings-only-in-scantoml).
 
+### Build tools
+
+Before compiling a package, `bal scan` runs its build tools, the `[[tool]]` entries of `Ballerina.toml`, as
+`bal build` does. The modules they generate, such as the client of `bal persist` or `bal openapi add`, then exist even
+on a clean checkout. As with `bal build`, a build tool that is not in the local repository can be pulled from Ballerina
+Central. A build tool that fails stops the scan with an error that names the package.
+
+`Dependencies.toml` must also lock the dependencies that the generated code imports.
+
+`--list-rules` and the scan in the editor do not run build tools, so they need the generated modules, for example, from
+an earlier `bal build`.
+
 ## Generate reports
 
-Every `bal scan` run on a package or workspace saves its results to the `report` folder of the target directory, which
-is `target/report` by default. When a platform runs the scan itself, such as SonarQube during a SonarScanner analysis,
-the results are not saved there. See [Platform integration](/learn/scan-tool-integration/#details).
+Every `bal scan` run saves its results to the `report` folder of the target directory, which is `target/report` for a
+package or workspace, and `report` in the current directory for a standalone Ballerina file. When a platform runs the
+scan itself, the results are not saved there. See [Platform integration](/learn/scan-tool-integration/#details).
 
 ### Report formats
 
-The results are saved in JSON by default, to `scan_results.json`. Each finding is reported with its location, the
-details of the rule that raised it, and other useful information:
+Use the `--report` option to choose which reports are saved:
+
+| Value | File | Content |
+|---|---|---|
+| `json` | `scan_results.json` | The issues in JSON. This is the default. |
+| `sarif` | `scan_results.sarif` | The issues in [SARIF](https://sarifweb.azurewebsites.net/), a standard format for static analysis results that tools such as GitHub code scanning read. |
+| `html` | `index.html` | The [HTML report](#html-report). |
+
+The option can be given more than once or as a comma-separated list. For example, to save the SARIF results and the
+HTML report in one run:
+
+```
+$ bal scan --report=sarif,html
+```
+
+`--report` changes only what is saved. The issues printed to standard output are always JSON. Each finding is reported
+with its location, the details of the rule that raised it, a message, a hint on how to fix it, and other useful
+information:
 
 ```json
 [
@@ -153,9 +203,9 @@ details of the rule that raised it, and other useful information:
     "rule": {
       "id": "ballerina:1",
       "numericId": 1,
-      "name": "Avoid checkpanic",
-      "description": "Using `checkpanic` lets an unhandled error panic and crash the program instead of being handled.",
-      "details": "The `checkpanic` expression causes the program to panic and terminate abruptly when the checked expression evaluates to an error, instead of allowing the error to be handled. Prefer `check` with explicit error handling so callers can recover instead of crashing.",
+      "name": "\"checkpanic\" should not be used",
+      "description": "An expression is checked with `checkpanic`, which panics instead of returning the error.",
+      "details": "If the checked expression evaluates to an error, `checkpanic` raises a panic instead of returning the error. Unless a caller traps the panic with `trap`, it unwinds the call stack and can terminate the program.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-1",
       "severity": "LOW",
       "tags": [
@@ -175,11 +225,17 @@ details of the rule that raised it, and other useful information:
           }
         ]
       },
+      "remediationEffort": "EASY",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "main.bal",
-    "filePath": "/home/user/bal-scan-demo/main.bal"
+    "filePath": "/home/user/bal-scan-demo/main.bal",
+    "message": "`checkpanic` panics if `parseCount(\"12\")` returns an error.",
+    "hint": "Use `check` to return the error to the caller, or handle the error explicitly, instead of `checkpanic`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "39eabff86dc578a102130939e7ede1de:1"
+    }
   }
 ]
 ```
@@ -190,23 +246,28 @@ output and combined report of a workspace scan. The `scan_results.json` of each 
 to the root of that package, and a single Ballerina file gives its file name. The top-level `filePath` is the path of
 the file as the scan loaded it.
 
-> **Note:** This is a breaking change in versions 0.14.0 and 0.11.2: earlier versions gave zero-based lines and columns
-> and only the file name in the `location`. Consumers that added one to the lines or columns, or matched files by name,
-> must be updated.
+The `message` says what is wrong at that place, such as ``Parameter `retries` is never used.``, and the `hint` says
+how to fix it, such as ``Remove the unused parameter `retries`, or use it.`` Code longer than 60 characters, written
+over more than one line, or holding a backtick is not quoted, so such an issue gets the general message of its rule,
+such as `This function parameter is never used.` An issue without a hint has no `hint` field. In the SARIF report, the
+message is the `message.text` of each result and the hint is its `properties.hint`.
 
-To use SARIF, a standardized format for static analysis results, use the `--format` option. The results are then
-printed in SARIF and saved to `scan_results.sarif`:
+The `partialFingerprints` identify an issue across runs, so that platforms can track it as the code changes. The hash
+is computed from the rule ID, the package, the file path, and the tokens of the first flagged line, so it does not
+change when lines are added above the issue, the line is re-indented, or a comment is added to it. Identical issues in
+one file are numbered in source order after the hash, such as `:1` and `:2`.
 
-```
-$ bal scan --format=sarif
-```
+> **Note:** `--format` and `--scan-report` are deprecated and print a warning that names their replacement:
+> `--format=sarif` is `--report=sarif`, `--format=json` is `--report=json`, and `--scan-report` adds `html`.
+> `--format` cannot be combined with `--report`. Until it is removed, `--format=sarif` also prints SARIF instead of
+> JSON to standard output.
 
 ### HTML report
 
-To also generate a detailed HTML report, use the `--scan-report` option:
+To also generate a detailed HTML report, add `html` to the `--report` option:
 
 ```
-$ bal scan --scan-report
+$ bal scan --report=json,html
 ```
 
 The HTML report includes a summary of the total number of files scanned and the number of code smells, bugs, and
@@ -221,9 +282,9 @@ it to see the full details.
 ![scan-report-file-view](/learn/images/scan-tool-html-report-file-view.png)
 
 The issues found in the file are listed in a table with the line, rule ID, name, kind, severity, CWE, and OWASP Top 10
-category of each issue. Expand an issue to see its description and the full rule details, such as its location, source,
-and tags. From there, you can jump to the issue in the source using **Show in code**, or open the rule's documentation
-using **Rule documentation**.
+category of each issue. Expand an issue to see its message, how to fix it, and the full rule details, such as its
+location, source, tags, and fingerprint. From there, you can jump to the issue in the source using **Show in code**, or
+open the rule's documentation using **Rule documentation**.
 
 ![scan-report-issue-view](/learn/images/scan-tool-html-report-issue-view.png)
 
@@ -236,13 +297,31 @@ option. The reports are written to the `report` folder inside this directory:
 $ bal scan --target-dir="path/to/your/target/directory"
 ```
 
+A relative `--target-dir` is resolved against the current directory, like other command-line paths. For example,
+`bal scan ../orders --target-dir=out` saves the reports to `out/report` in the current directory.
+
+In a workspace, `--target-dir` names one directory for the whole workspace, as it does for `bal build`. The combined
+results and the HTML report are saved in `<dir>/report`, and the results of each package in
+`<dir>/<package path>/report`, where the package path is its path from the workspace root. A package outside the
+workspace root saves to `<dir>/_external/<org>/<name>/report`. For example, `bal scan --target-dir=/tmp/scan` in a
+workspace with the packages `orders` and `apps/billing` saves:
+
+```
+/tmp/scan/report/scan_results.json                 combined results
+/tmp/scan/report/index.html                        HTML report, with --report=json,html
+/tmp/scan/orders/report/scan_results.json
+/tmp/scan/apps/billing/report/scan_results.json
+```
+
+Without `--target-dir`, each package of a workspace saves its results in its own `target/report`, and the combined
+results and the HTML report are saved in the `target/report` of the workspace.
+
 ### Details
 
-- A relative `--target-dir` is resolved against the package or workspace root, not the current working directory.
 - The reports are generated even when the results are also reported to a platform such as SonarQube. See
   [Integrate the scan tool](/learn/scan-tool-integration/).
-- Reports are only saved for Ballerina packages and workspaces. For a standalone Ballerina file, `--scan-report` and
-  `--target-dir` are ignored with a warning.
+- A standalone Ballerina file saves its reports in the `report` folder of the current directory, or of
+  `--target-dir`. Its HTML report is named after the file.
 
 ## List rules
 
@@ -256,13 +335,13 @@ The output looks like this:
 
 ```
 Resolving scan rules from package dependencies
-	RuleID       | Rule Kind     | Severity | Rule Description
+	RuleID       | Rule Kind     | Severity | Rule Name
 	-----------------------------------------------------------------------------------------
-	ballerina:1  | CODE_SMELL    | LOW      | Avoid checkpanic
-	ballerina:2  | CODE_SMELL    | LOW      | Unused function parameter
+	ballerina:1  | CODE_SMELL    | LOW      | "checkpanic" should not be used
+	ballerina:2  | CODE_SMELL    | LOW      | Unused function parameters should be removed
 	...
-	ballerina:13 | VULNERABILITY | HIGH     | Hard-coded secrets are security-sensitive
-	ballerina:14 | VULNERABILITY | MEDIUM   | Non configurable secrets are security-sensitive
+	ballerina:13 | VULNERABILITY | HIGH     | Secrets should not be hard-coded
+	ballerina:14 | VULNERABILITY | MEDIUM   | Secrets should be read from configurable variables
 	...
 ```
 
@@ -270,7 +349,8 @@ The list contains the core rules, the rules contributed by the project's direct 
 code analyzer plugins, but not transitive dependencies), and the rules of the analyzers in the `[[analyzer]]` table of
 `Scan.toml`, so it differs from project to project. For a single Ballerina file, such as
 `bal scan main.bal --list-rules`, the core rules are listed, along with the rules of any imported module that provides
-a scan-enabled compiler plugin.
+a scan-enabled compiler plugin. A rule that declares no severity is listed with the severity its kind is counted as,
+followed by `(kind)`, such as `HIGH (kind)` for a `BUG` rule.
 
 For detailed explanations of each rule, with noncompliant and compliant code examples, see [Scan rules](/learn/scan-rules/).
 To run only some of these rules, or to skip the ones that don't apply to your project, use `--include-rules` or
@@ -290,6 +370,10 @@ development and deployment if left unresolved:
 | `MEDIUM` | An issue that affects reliability, maintainability, or security to a moderate degree. | Should be scheduled and fixed soon, does not need to block deployment on its own. |
 | `LOW` | A minor issue such as a code smell that affects readability or maintainability. | Safe to defer, but worth cleaning up over time. |
 | `INFO` | An informational finding with no material severity. | Does not require action; useful for awareness. |
+
+A rule that declares no severity, such as some plugin rules, is counted by its kind: `BUG` as `HIGH`, `VULNERABILITY`
+as `MEDIUM`, and `CODE_SMELL` as `LOW`. The HTML report, the SARIF report, and the gate use this severity, while the
+JSON results give only a severity that the rule declares.
 
 Where applicable, a rule is also mapped to its relevant CWE and OWASP Top 10 coverage. See
 [Security standards mapping](/learn/scan-rules/#security-standards-mapping).

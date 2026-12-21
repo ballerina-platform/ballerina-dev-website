@@ -101,7 +101,7 @@ public function readConfig(string path) returns string|io:Error {
 }
 ```
 
-The first terminates the program on a missing file; the second hands the error to the caller. Because the compiler accepts both, this is one of the gaps a rule has to cover: the scan rule [`ballerina:1`](/learn/scan-rules/#avoid-checkpanic) flags `checkpanic` for exactly this reason.
+The first terminates the program on a missing file; the second hands the error to the caller. Because the compiler accepts both, this is one of the gaps a rule has to cover: the scan rule [`ballerina:1`](/learn/scan-rules/#ballerina-1) flags `checkpanic` for exactly this reason.
 
 ## Immutability
 

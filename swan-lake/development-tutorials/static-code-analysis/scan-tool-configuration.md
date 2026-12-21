@@ -28,6 +28,13 @@ To apply the same selection to every run, use the `[rule]` table of `Scan.toml`:
 exclude = ["ballerina:1"]
 ```
 
+To name every rule of a provider, write the provider followed by `:*`, such as `ballerina:*` for every core rule, or
+`ballerina/http:*` for every rule of the `ballerina/http` library. This works in both options and in `Scan.toml`:
+
+```
+$ bal scan --exclude-rules="ballerina/http:*"
+```
+
 The rules given on the command line are added to the list in `Scan.toml` for that run. For example, with
 `exclude = ["ballerina:1"]` in `Scan.toml`, `--exclude-rules=ballerina:2` excludes both rules.
 
@@ -40,9 +47,18 @@ To accept a single issue rather than turning a rule off for the whole project, s
 
 ### Details
 
-A rule ID that no scanned package provides is an error that exits with code `2`, in both options. In a workspace, a
-rule provided by at least one package is accepted. To see the rules available to a project, see
-[List rules](/learn/scan-tool/#list-rules).
+- A rule ID that no scanned package provides is an error that exits with code `2`, in both options. In a workspace, a
+  rule provided by at least one package is accepted. A provider followed by `:*` is an unknown rule when no rule of
+  that provider is available.
+- In the `[rule]` table of a package's own `Scan.toml`, a rule ID that is not a rule of the package, such as
+  `exclude = ["ballerina:999"]`, fails the scan with an error at its line and column, and exits with code `1`. An
+  unknown core rule ID is an error in any `Scan.toml`.
+- A rule in the workspace `Scan.toml` fails the scan only when no package that reads the file provides it. A rule that
+  only some packages provide is a warning for the others.
+- A `Scan.toml` shared in another way, such as a remote file, a `configPath` outside the package, or the workspace file
+  of a package scanned on its own, only warns about a library rule that the package lacks.
+
+To see the rules available to a project, see [List rules](/learn/scan-tool/#list-rules).
 
 ## Exclude test sources
 
@@ -248,15 +264,23 @@ Besides a tripped gate, the scan exits with code `1` when:
 
 - `Scan.toml` is invalid.
 - A package cannot be loaded, such as one whose `Ballerina.toml` has an error.
-- A package has no `Dependencies.toml`.
+- A package has no `Dependencies.toml`, or its `Dependencies.toml` is out of date.
+- A build tool of a package fails.
 - The source has a compilation error or an invalid suppression.
 - The package is empty. An empty workspace member is skipped with a warning instead.
 - A platform named in `--platforms` is not declared, or its JAR does not provide it.
 - A plugin fails, or a report cannot be written.
 
-The scan exits with code `2` on an invalid option value, an unknown option, both `--include-rules` and
-`--exclude-rules`, a rule option that conflicts with the `[rule]` table of `Scan.toml`, `--platforms` with a single
-Ballerina file, or a rule ID in `--include-rules` or `--exclude-rules` that no scanned package provides.
+The scan exits with code `2` on an invalid option value, an unknown option, an option written without its value, such
+as `--report` alone, both `--include-rules` and `--exclude-rules`, a rule option that conflicts with the `[rule]` table
+of `Scan.toml`, `--platforms` with a single Ballerina file, or a rule ID in `--include-rules` or `--exclude-rules` that
+no scanned package provides. A path that starts with a dash is read as an unknown option, so write it after `--`, as in
+`bal scan -- -mypkg`.
+
+The `bal` launcher rejects two kinds of input itself, before the tool runs. They exit with code `1` and are reported
+as `ballerina: <message>`: a value other than `true` or `false` given to an on/off option, such as
+`--ignore-suppressions=yes`, and an option given twice. Only `--report`, `--include-rules`, `--exclude-rules`, and
+`--platforms` can be given more than once, and their values are combined.
 
 Every failure other than an interrupt is reported on standard error as `bal scan: error: <message>`, followed by the
 problems that caused it, such as `Scan.toml:2:18: error: <message>`. An error in a workspace package is reported as
@@ -328,8 +352,10 @@ different value, the scan warns that the option overrides the setting for that r
 (see [Include and exclude rules](#include-and-exclude-rules)).
 
 The `[rule]`, `[suppression]`, `[gate]`, and `[analysis]` tables accept only the keys shown, each with a plain value of
-the TOML type shown. Unknown keys in these tables and wrongly typed values fail the scan with exit code `1`, and every
-error is listed with its line and column.
+the TOML type shown. `bal scan` checks the whole file and fails with exit code `1` on any mistake, listing every error
+with its line and column: an unknown table or key, such as `[gates]`, a wrongly typed value, such as
+`failOnCount = "5"`, and an invalid `[[platform]]` entry. A quoted key or table name, such as
+`["rule"]`, is read as the same bare name, as TOML defines.
 
 See [Scan file configurations](https://github.com/ballerina-platform/static-code-analysis-tool/blob/main/docs/static-code-analysis-tool/ScanFileConfigurations.md)
 for all available options, including how platform paths and arguments are resolved.
@@ -350,10 +376,13 @@ A workspace can have its own `Scan.toml`, at the workspace root or at the `confi
 package is scanned on its own.
 
 The two files are never merged: a package's own `Scan.toml` replaces the workspace file as a whole, and the scan warns
-about the workspace settings that the package file does not set. `[[platform]]` cannot be set in the workspace file, so
-declare platforms in the `Scan.toml` of each package. Since that file replaces the workspace file, copy into it every
-workspace setting the package still needs, such as `[gate]`, `[rule]`, `[suppression]`, and `[analysis]`. Otherwise,
-the package is scanned without them.
+about the workspace settings that the package file does not set. Copy into it every workspace setting the package still
+needs, such as `[gate]`, `[rule]`, `[suppression]`, and `[analysis]`. Otherwise, the package is scanned without them.
+
+A workspace scan reports once for the whole workspace, to the platforms declared in the `[[platform]]` table of the
+workspace `Scan.toml`, after every package is scanned. The `[[platform]]` entries of a package's own `Scan.toml` are
+ignored in a workspace scan, with a warning. They are used when that package is scanned on its own, so each package can
+also report to a platform of its own. See [Platform integration](/learn/scan-tool-integration/#platform-integration).
 
 ## Command syntax and options
 
@@ -378,9 +407,8 @@ All options are optional.
 
 | Option | Description | Default |
 |---|---|---|
-| `--target-dir=<path>` | Specify the target directory for analysis reports, which are written to its `report` folder (only for Ballerina projects). See [Custom target directory](/learn/scan-tool/#custom-target-directory) | The project's `target` directory |
-| `--scan-report` | Generate HTML report with detailed analysis results (only for Ballerina projects). See [HTML report](/learn/scan-tool/#html-report) | Disabled |
-| `--format=<json\|sarif>` | Specify the format of the report. See [Report formats](/learn/scan-tool/#report-formats) | `json` |
+| `--target-dir=<path>` | Specify the directory whose `report` folder the reports are saved in. A relative path is resolved against the current directory. See [Custom target directory](/learn/scan-tool/#custom-target-directory) | The `target` directory of the package or workspace, or the current directory for a single Ballerina file |
+| `--report=<json\|sarif\|html>[,...]` | Specify the reports to save: `scan_results.json`, `scan_results.sarif`, or the HTML report. Can be given more than once. See [Report formats](/learn/scan-tool/#report-formats) | `json` |
 | `--list-rules` | List the rules available to the project, along with their kind and severity. See [List rules](/learn/scan-tool/#list-rules) | Disabled |
 | `--include-rules=<rule1, ...>` | Run analysis for specific rules only. See [Include and exclude rules](#include-and-exclude-rules) | All available rules are included |
 | `--exclude-rules=<rule1, ...>` | Exclude specific rules from analysis. See [Include and exclude rules](#include-and-exclude-rules) | No rules are excluded |
@@ -391,3 +419,7 @@ All options are optional.
 | `--fail-on-severity=<BLOCKER\|HIGH\|MEDIUM\|LOW\|INFO\|NONE>` | Fail the scan on issues at or above this severity. `NONE` turns the gate off. See [Fail the scan on findings](#fail-the-scan-on-findings) | No gate is set |
 | `--fail-on-count=<n>` | Fail the scan when there are `n` or more issues at or above the severity. See [Fail the scan on findings](#fail-the-scan-on-findings) | No gate is set |
 | `--platforms=<platform1, ...>` | Report results to platforms declared in the `[[platform]]` table of `Scan.toml` (only for Ballerina projects). See [Platform integration](/learn/scan-tool-integration/#platform-integration) | Results are not reported to any platform |
+| `-h`, `--help` | Print the help of the command | |
+
+`--format` and `--scan-report` are deprecated and hidden from the help. Use `--report=sarif` instead of
+`--format=sarif`, and add `html` to `--report` instead of `--scan-report`.

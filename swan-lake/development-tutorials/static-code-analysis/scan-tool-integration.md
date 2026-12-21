@@ -11,7 +11,8 @@ how to scan a repository in [GitHub Actions](#scan-in-github-actions).
 
 ## Platform integration
 
-To report the results to a platform, declare its plugin in a `[[platform]]` entry of the package's `Scan.toml`:
+To report the results to a platform, declare its plugin in a `[[platform]]` entry of the `Scan.toml` of the package,
+or of the workspace for a [workspace scan](#report-a-workspace):
 
 ```toml
 [[platform]]
@@ -40,7 +41,9 @@ every failure and exits with code `1`.
 
 ### Platform entry fields
 
-- Each entry needs both a `name` and a `path`, and an entry missing either is ignored.
+- Each entry needs both a `name` and a `path`. An entry without a `name`, or with a blank one, is an error in
+  `Scan.toml`. An entry without a `path` is ignored, and naming it in `--platforms` fails the scan with an error that
+  says its `path` is missing.
 - The `name` must match the name of a plugin that the JAR provides, such as `sonarqube`. Otherwise, naming that
   platform in `--platforms` fails the scan with exit code `1`.
 - The `path` points to the platform plugin JAR, as a local path relative to the folder of the `Scan.toml` file, or as a
@@ -55,17 +58,32 @@ every failure and exits with code `1`.
 - The plugin JAR is checked, or downloaded, only when its platform is named. A path that is then neither an existing
   file nor a URL stops the scan with an error.
 - For a package, naming a platform that is not declared fails the scan with exit code `1`.
-- In a workspace, platforms are declared in the `Scan.toml` of each package, since `[[platform]]` cannot be set in the
-  workspace `Scan.toml`. A package that does not declare a named platform is still scanned, saved, and checked against
-  its gate, but its results are not sent to that platform, and the scan warns about it. The scan fails only when no
-  package declares the platform.
 - Using `--platforms` with a single Ballerina file is a usage error and exits with code `2`.
 - A failed platform takes precedence over the gate, so the gate is not checked when a platform fails. See
   [Fail the scan on findings](/learn/scan-tool-configuration/#fail-the-scan-on-findings).
-- When a platform runs the scan itself, such as the SonarQube Ballerina plugin during a SonarScanner analysis, the
-  results are not printed or saved to the target directory, except that a workspace scan still writes the combined
-  workspace report. No gate is applied, since the platform applies its own quality gate. The results are reported to
-  every platform declared in `Scan.toml`, unless `--platforms` names some.
+- When a platform runs the scan itself, the results are not printed or saved to the target directory, except that a
+  workspace scan still writes the combined workspace report. No gate is applied, since the platform applies its own
+  quality gate. The results are reported to every platform declared in `Scan.toml`, unless `--platforms` names some.
+
+### Report a workspace
+
+A workspace scan reports once for the whole workspace. Declare the platforms in the `Scan.toml` of the workspace, and
+run the scan from the workspace root:
+
+```
+$ bal scan --platforms=sonarqube
+```
+
+Each named platform runs once, after every package is scanned, with the issues of every package.
+
+- A `[[platform]]` entry in the `Scan.toml` of a package is ignored in a workspace scan, and the scan warns about each
+  package that declares a named platform.
+- A name in `--platforms` that the workspace `Scan.toml` does not declare, or declares without a `path`, fails the scan
+  before any package is scanned. So does `--platforms` for a workspace that has no `Scan.toml`.
+- To report a package of the workspace on its own, for example, to its own SonarQube project, give the package a
+  `Scan.toml` of its own that declares the platform, and run the scan from the package root. A package that uses the
+  workspace `Scan.toml` cannot report on its own, since those platforms stand for the whole workspace: naming one of
+  them in `--platforms` fails the scan.
 
 ## Publish static code analysis reports to SonarQube
 
@@ -78,10 +96,34 @@ enabling seamless integration into your CI/CD pipelines.
 This guide walks you through the process of configuring SonarQube and publishing Ballerina static code analysis reports.
 For more configuration options, see the [SonarQube Ballerina plugin README](https://github.com/ballerina-platform/sonar-ballerina#readme).
 
+Two plugins take part, both downloaded from the assets of a
+[sonar-ballerina release](https://github.com/ballerina-platform/sonar-ballerina/releases):
+
+| Plugin | Installed in | Required |
+|---|---|---|
+| SonarQube platform plugin (`sonar-platform-plugin-<version>.jar`) | The `Scan.toml` of the Ballerina project. `bal scan` uses it to run SonarScanner and upload the issues. | Yes |
+| SonarQube Ballerina plugin (`sonar-ballerina-plugin-<version>.jar`) | The SonarQube server. It defines the Ballerina language, its rules, and its quality profile. | No, but recommended |
+
+### With or without the Ballerina plugin
+
+When the server has the SonarQube Ballerina plugin, the issues are reported against the Ballerina rules, with their
+full descriptions and code examples, and the Ballerina quality profile decides which rules are active.
+
+The server does not need the plugin. When it does not have it, such as a server where you cannot install plugins, the
+issues are uploaded through the built-in SARIF import of SonarQube instead, and the scan prints a warning. They are
+then reported as external issues: the Ballerina quality profile does not apply to them, and they may not show all the
+information that the Ballerina rules give. The same fallback is used when the server cannot be asked which plugins it
+has, for example, because the token is not allowed to list them.
+
+To always use the SARIF import, even when the server has the Ballerina plugin, set `useSarifHandoff = true` in the
+`[[platform]]` entry of `Scan.toml`. On a server that has the plugin, such a run closes the open Ballerina issues, and
+the next run without `useSarifHandoff` opens them again as new issues, without their assignments and resolutions.
+
 ### Prerequisites
-- SonarQube Community Build 26.x or later. The plugin is tested on SonarQube Community Build 26.11.
-- SonarScanner CLI 4.8.0 or later installed, and added to your system `PATH`.
-- [SonarQube Ballerina plugin](https://github.com/ballerina-platform/sonar-ballerina/packages/2580146), and [SonarQube platform plugin](https://github.com/ballerina-platform/sonar-ballerina/packages/2580149) downloaded.
+- A SonarQube server. To install the SonarQube Ballerina plugin, the server must be self-managed: SonarQube Community
+  26.1 or later, or SonarQube Server (Developer, Enterprise, or Data Center edition) 2026.1 or later. The plugin is
+  tested on SonarQube Community 26.11.
+- SonarScanner CLI 7.2 or later installed, and added to your system `PATH`. The latest version is recommended.
 
 ### Configure the SonarQube server
 
@@ -100,12 +142,16 @@ For more configuration options, see the [SonarQube Ballerina plugin README](http
 
        `setx` does not update the current command window. Open a new command window before you start the SonarQube server.
 
-2. Set up SonarQube Community Build 26.11.
-    - Download SonarQube Community Build from [here](https://www.sonarsource.com/products/sonarqube/downloads/).
+2. Set up SonarQube.
+    - Download SonarQube from [here](https://www.sonarsource.com/products/sonarqube/downloads/).
     - Extract the downloaded zip file.
 
-3. Add the [SonarQube Ballerina plugin](https://github.com/ballerina-platform/sonar-ballerina/packages/2580146).
-    - Download the latest Ballerina SonarQube plugin JAR.
+3. Add the SonarQube Ballerina plugin. Skip this step to report the issues through the SARIF import instead. See
+   [With or without the Ballerina plugin](#with-or-without-the-ballerina-plugin).
+    - Download `sonar-ballerina-plugin-<version>.jar` from the assets of the latest
+      [sonar-ballerina release](https://github.com/ballerina-platform/sonar-ballerina/releases). Each JAR has a
+      `.sha256` file to check the download with, for example,
+      `sha256sum -c sonar-ballerina-plugin-<version>.jar.sha256` (`shasum -a 256 -c` on macOS).
     - Place the JAR file into the `extensions/plugins/` directory of your SonarQube installation.
 
 4. Navigate to the appropriate `bin/<OS>/` directory and run the SonarQube server.
@@ -122,7 +168,7 @@ For more configuration options, see the [SonarQube Ballerina plugin README](http
 
    You can access the SonarQube dashboard at http://localhost:9000 once the server is up.
 
-   To verify that the Ballerina plugin is installed, navigate to `Policies` -> `Rules` and filter by the `Ballerina` language.
+   If you added the Ballerina plugin, verify that it is installed: navigate to `Policies` -> `Rules` and filter by the `Ballerina` language.
 
    ![sonarqube-ballerina-rules](/learn/images/sonarqube-ballerina-rules.png)
 
@@ -141,7 +187,8 @@ For more configuration options, see the [SonarQube Ballerina plugin README](http
 
 ### Configure the Ballerina project
 
-1. Download the [SonarQube platform plugin](https://github.com/ballerina-platform/sonar-ballerina/packages/2580149).
+1. Download `sonar-platform-plugin-<version>.jar` from the assets of the same
+   [sonar-ballerina release](https://github.com/ballerina-platform/sonar-ballerina/releases).
 
 2. Create a `sonar-project.properties` file at the root of your Ballerina project with the following content.
    ```properties
@@ -169,6 +216,9 @@ For more configuration options, see the [SonarQube Ballerina plugin README](http
    sonarProjectPropertiesPath = "<path-to-sonar-project.properties>"
    ```
 
+   To always report through the SARIF import of SonarQube, add `useSarifHandoff = true` to the entry. See
+   [With or without the Ballerina plugin](#with-or-without-the-ballerina-plugin).
+
 ### Publish reports to SonarQube
 
 1. Make sure you have completed the steps in [Configure the SonarQube server](#configure-the-sonarqube-server) and [Configure the Ballerina project](#configure-the-ballerina-project), which link your Ballerina source repository to the SonarQube server.
@@ -191,9 +241,29 @@ For more configuration options, see the [SonarQube Ballerina plugin README](http
    $ bal scan --platforms=sonarqube
    ```
 
+   The scan analyzes the project, and then runs SonarScanner to upload the issues. Run this command instead of running
+   `sonar-scanner` yourself: neither plugin runs `bal scan` from SonarScanner, so an analysis started by
+   `sonar-scanner` alone has no Ballerina results to read.
+
 ### After the scan
 - Once the scan completes, navigate to your project in the SonarQube dashboard.
 - View issues, vulnerabilities, code smells, and other static analysis results directly from the SonarQube UI.
+
+### Publish a workspace to SonarQube
+
+A workspace reports to SonarQube as one project. Declare the `sonarqube` platform in the workspace `Scan.toml`, put
+`sonar-project.properties` in the workspace root, and run `bal scan --platforms=sonarqube` from the workspace root.
+SonarScanner then runs once, with the issues of every package.
+
+To report a package of the workspace to its own SonarQube project instead, give the package its own `Scan.toml` with
+the `sonarqube` entry and its own `sonar-project.properties` with its own `sonar.projectKey`, and run
+`bal scan --platforms=sonarqube` from the package root. See [Report a workspace](#report-a-workspace).
+
+### Rule metadata
+
+When the server has the SonarQube Ballerina plugin, the plugin loads the Ballerina rules, with their descriptions and code examples, from Ballerina
+Central when the server starts. A server without internet access, or behind a proxy, needs further configuration. See
+[Rule metadata](https://github.com/ballerina-platform/sonar-ballerina#rule-metadata) in the plugin README.
 
 ## Scan in GitHub Actions
 

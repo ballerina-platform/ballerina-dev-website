@@ -282,11 +282,12 @@ as `ballerina: <message>`: a value other than `true` or `false` given to an on/o
 `--ignore-suppressions=yes`, and an option given twice. Only `--report`, `--include-rules`, `--exclude-rules`, and
 `--platforms` can be given more than once, and their values are combined.
 
-Every failure other than an interrupt is reported on standard error as `bal scan: error: <message>`, followed by the
-problems that caused it, such as `Scan.toml:2:18: error: <message>`. An error in a workspace package is reported as
-`<package>: error: <message>`, and a usage error is followed by a `Usage:` line and a `Try 'bal scan --help'` hint.
-Warnings are reported as `bal scan: warning: <message>`, or as `<file>:<line>:<col>: warning: <message>` when they
-point to a source location, such as an unmatched suppression. Warnings never change the exit code.
+Every other failure, apart from an interrupt, is reported on standard error as `bal scan: error: <message>`, followed
+by the problems that caused it, such as `Scan.toml:2:18: error: <message>`. An error in a workspace package is
+reported as `<package>: error: <message>`, and a usage error is followed by a `Usage:` line and a
+`Try 'bal scan --help'` hint. Warnings are reported as `bal scan: warning: <message>`, or as
+`<file>:<line>:<col>: warning: <message>` when they point to a source location, such as an unmatched suppression.
+Warnings never change the exit code.
 
 ### Details
 
@@ -422,4 +423,6 @@ All options are optional.
 | `-h`, `--help` | Print the help of the command | |
 
 `--format` and `--scan-report` are deprecated and hidden from the help. Use `--report=sarif` instead of
-`--format=sarif`, and add `html` to `--report` instead of `--scan-report`.
+`--format=sarif`, and add `html` to `--report` instead of `--scan-report`. Unlike `--format=sarif`, `--report=sarif`
+does not change standard output, which stays JSON, so read the SARIF results from `scan_results.sarif` in the report
+folder instead.

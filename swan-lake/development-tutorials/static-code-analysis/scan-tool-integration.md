@@ -61,9 +61,6 @@ every failure and exits with code `1`.
 - Using `--platforms` with a single Ballerina file is a usage error and exits with code `2`.
 - A failed platform takes precedence over the gate, so the gate is not checked when a platform fails. See
   [Fail the scan on findings](/learn/scan-tool-configuration/#fail-the-scan-on-findings).
-- When a platform runs the scan itself, the results are not printed or saved to the target directory, except that a
-  workspace scan still writes the combined workspace report. No gate is applied, since the platform applies its own
-  quality gate. The results are reported to every platform declared in `Scan.toml`, unless `--platforms` names some.
 
 ### Report a workspace
 
@@ -83,7 +80,9 @@ Each named platform runs once, after every package is scanned, with the issues o
 - To report a package of the workspace on its own, for example, to its own SonarQube project, give the package a
   `Scan.toml` of its own that declares the platform, and run the scan from the package root. A package that uses the
   workspace `Scan.toml` cannot report on its own, since those platforms stand for the whole workspace: naming one of
-  them in `--platforms` fails the scan.
+  them in `--platforms` fails the scan. The package file replaces the workspace `Scan.toml` as a whole, also in later
+  workspace scans, so copy into it every workspace setting the package still needs. See
+  [Workspace Scan.toml](/learn/scan-tool-configuration/#workspace-scantoml).
 
 ## Publish static code analysis reports to SonarQube
 
@@ -118,6 +117,8 @@ has, for example, because the token is not allowed to list them.
 To always use the SARIF import, even when the server has the Ballerina plugin, set `useSarifHandoff = true` in the
 `[[platform]]` entry of `Scan.toml`. On a server that has the plugin, such a run closes the open Ballerina issues, and
 the next run without `useSarifHandoff` opens them again as new issues, without their assignments and resolutions.
+The automatic fallback has the same effect on such a server when the plugin list cannot be read, so make sure the
+token is allowed to list the plugins of the server.
 
 ### Prerequisites
 - A SonarQube server. To install the SonarQube Ballerina plugin, the server must be self-managed: SonarQube Community
@@ -257,7 +258,8 @@ SonarScanner then runs once, with the issues of every package.
 
 To report a package of the workspace to its own SonarQube project instead, give the package its own `Scan.toml` with
 the `sonarqube` entry and its own `sonar-project.properties` with its own `sonar.projectKey`, and run
-`bal scan --platforms=sonarqube` from the package root. See [Report a workspace](#report-a-workspace).
+`bal scan --platforms=sonarqube` from the package root. The package `Scan.toml` replaces the workspace file, so copy
+into it every workspace setting the package still needs. See [Report a workspace](#report-a-workspace).
 
 ### Rule metadata
 
@@ -291,7 +293,8 @@ The findings appear as alerts under **Security and quality > Code scanning**.
 
 ### Publish to SonarQube
 
-The SonarQube server needs the [SonarQube Ballerina plugin](https://github.com/ballerina-platform/sonar-ballerina).
+The [SonarQube Ballerina plugin](https://github.com/ballerina-platform/sonar-ballerina) is recommended on the
+SonarQube server, but not required. See [With or without the Ballerina plugin](#with-or-without-the-ballerina-plugin).
 The action installs the SonarScanner CLI and the SonarQube platform plugin, and passes the server URL, token, and
 project key to the scan:
 

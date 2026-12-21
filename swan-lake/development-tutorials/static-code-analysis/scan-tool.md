@@ -163,8 +163,7 @@ an earlier `bal build`.
 ## Generate reports
 
 Every `bal scan` run saves its results to the `report` folder of the target directory, which is `target/report` for a
-package or workspace, and `report` in the current directory for a standalone Ballerina file. When a platform runs the
-scan itself, the results are not saved there. See [Platform integration](/learn/scan-tool-integration/#details).
+package or workspace, and `report` in the current directory for a standalone Ballerina file.
 
 ### Report formats
 
@@ -174,7 +173,7 @@ Use the `--report` option to choose which reports are saved:
 |---|---|---|
 | `json` | `scan_results.json` | The issues in JSON. This is the default. |
 | `sarif` | `scan_results.sarif` | The issues in [SARIF](https://sarifweb.azurewebsites.net/), a standard format for static analysis results that tools such as GitHub code scanning read. |
-| `html` | `index.html` | The [HTML report](#html-report). |
+| `html` | `index.html`, or named after the file for a standalone Ballerina file | The [HTML report](#html-report). |
 
 The option can be given more than once or as a comma-separated list. For example, to save the SARIF results and the
 HTML report in one run:

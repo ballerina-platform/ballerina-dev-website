@@ -82,6 +82,7 @@ The table below maps each rule to its [CWE](https://cwe.mitre.org/) identifiers,
 | ballerina/email:2  | [Mail server connections should not be made without TLS](#ballerina-email-2)                         | [CWE-319](https://cwe.mitre.org/data/definitions/319.html)                                                               | [A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)                                                                                      |
 | ballerina/email:3  | [Email clients should not fall back to plaintext when TLS is unavailable](#ballerina-email-3)        | [CWE-757](https://cwe.mitre.org/data/definitions/757.html), [CWE-319](https://cwe.mitre.org/data/definitions/319.html)   | [A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)                                                                                      |
 | ballerina/email:4  | [Weak TLS protocol versions should not be allowed](#ballerina-email-4)                               | [CWE-327](https://cwe.mitre.org/data/definitions/327.html), [CWE-326](https://cwe.mitre.org/data/definitions/326.html)   | [A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)                                                                                      |
+| ballerinax/mysql:1 | [A secure password should be used when connecting to a database](#ballerinax-mysql-1)                | [CWE-258](https://cwe.mitre.org/data/definitions/258.html), [CWE-521](https://cwe.mitre.org/data/definitions/521.html)   | [A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)                                                                                    |
 
 ## Language rules
 
@@ -3016,4 +3017,40 @@ email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com
         }
     }
 });
+```
+
+### A secure password should be used when connecting to a database
+
+| Property              | Description                                                                                                            |
+|-----------------------|------------------------------------------------------------------------------------------------------------------------|
+| **Rule ID**           | ballerinax/mysql:1                                                                                                     |
+| **Rule Kind**         | Vulnerability                                                                                                          |
+| **Severity**          | Medium                                                                                                                 |
+| **CWE**               | [CWE-258](https://cwe.mitre.org/data/definitions/258.html), [CWE-521](https://cwe.mitre.org/data/definitions/521.html) |
+| **OWASP Top 10:2025** | [A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)                          |
+
+A MySQL client is created with an empty password.
+
+A database account without a password lets anyone who can reach the database server connect with the privileges of that account, so the data and every operation the account allows are open to them.
+
+**How to fix:** Use a strong password, read from a configurable variable without a default value.
+
+#### Noncompliant Code Example
+
+```ballerina
+import ballerinax/mysql;
+
+final mysql:Client dbClient = check new ("localhost", "root", "", "orders", 3306); // Noncompliant
+```
+
+#### Compliant Code Example
+
+Read the password from a configurable variable without a default value.
+
+```ballerina
+import ballerinax/mysql;
+
+configurable string dbPassword = ?;
+
+final mysql:Client dbClient = check new ("localhost", "root", dbPassword, "orders", 3306);
 ```

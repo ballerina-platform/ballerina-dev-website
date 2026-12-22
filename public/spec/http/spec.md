@@ -571,7 +571,7 @@ For example, for the service in the example of [Resource selection](#63-resource
 
 1. The value of a path parameter is the matched segment, percent-decoded once. A `+` in the segment is not decoded to a space. A malformed percent-escape, such as `%zz` or a trailing `%`, results in a `PathParameterBindingError` (`400 Bad Request`).
 2. The value of a rest parameter is the list of the matched segments, each percent-decoded once.
-3. The value is converted to the declared type. An `int` value is an optional sign followed by decimal digits. A `float` or `decimal` value is an optional sign followed by a decimal floating-point literal of the Ballerina language without a type suffix, e.g. `1.5` or `2e3`; `NaN`, `Infinity`, hexadecimal forms and the `f` and `d` suffixes are not accepted. A `boolean` value is `true` or `false`, case-insensitively; any other value cannot be converted.
+3. The value is converted to the declared type. An `int` value is an optional sign followed by decimal digits. A `float` or `decimal` value is an optional sign followed by a decimal floating-point literal of the Ballerina language without a type suffix, e.g. `1.5` or `2e3`, or an integer; leading zeros, as in `01.5`, are accepted; `NaN`, `Infinity`, hexadecimal forms and the `f` and `d` suffixes are not accepted. A `boolean` value is `true` or `false`, case-insensitively; any other value cannot be converted.
 4. When the value cannot be converted, the result is a `PathParameterBindingError` (`400 Bad Request`). When the declared type is a finite type, any value that does not convert to a member of it, whether parsable or not, results in a `ResourceNotFoundError` (`404 Not Found`).
 5. When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `ResourcePathValidationError` (`400 Bad Request`).
 
@@ -693,7 +693,7 @@ The name of a query parameter is the `name` field of its `@http:Query` annotatio
    - If the parameter has a default value, the default value is used.
    - Otherwise, if the type is nilable and either `treatNilableAsOptional` is `true` or the name is present without `=`, the parameter is `()`.
    - Otherwise, the result is a `QueryParameterBindingError` (`400 Bad Request`).
-6. When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `QueryParameterValidationError` (`400 Bad Request`).
+6. When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `QueryParameterValidationError` (`400 Bad Request`). The default value used for an absent parameter (rule 5) is not validated.
 7. Query parameters of the request that have no corresponding parameter are ignored. They are available through `Request.getQueryParams()`.
 
 For example, for a resource `get albums(string? artist, int[] ids = [], int 'limit = 10)` and the default `treatNilableAsOptional`:
@@ -720,9 +720,10 @@ For example, for a resource `get albums(string? artist, int[] ids = [], int 'lim
    - A field of a nilable type whose header is a single line with an empty value is `()`, whatever the value of `treatNilableAsOptional`.
    - A field of a nilable type whose header is absent is `()` when `treatNilableAsOptional` is `true`.
    - Default values of the fields are not used, so a field of a type that is not nilable whose header is absent cannot be bound, even when it has a default value.
+   - When none of the headers of the fields is in the request and the record parameter has a default value, the default value of the parameter is used, as in rule 5. When only some of them are, the parameter is bound from those, and the rules above apply to the others.
    - When a field cannot be bound because its header is absent or empty, the parameter is `()` if the record parameter is nilable, and otherwise the result is a `HeaderBindingError` (`400 Bad Request`). With `treatNilableAsOptional` set to `false`, this includes a field of a nilable type whose header is absent.
    - When the value of a field cannot be converted, the result is a `HeaderBindingError` (`400 Bad Request`), even when the record parameter is nilable.
-7. When a value cannot be converted, the result is a `HeaderBindingError` (`400 Bad Request`). When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `HeaderValidationError` (`400 Bad Request`).
+7. When a value cannot be converted, the result is a `HeaderBindingError` (`400 Bad Request`). When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `HeaderValidationError` (`400 Bad Request`). The default value used for an absent header (rule 5) is not validated.
 
 For example, for a resource `get albums(@http:Header {name: "X-Request-Id"} string? requestId, @http:Header string[] accept)`:
 
@@ -738,11 +739,11 @@ For example, for a resource `get albums(@http:Header {name: "X-Request-Id"} stri
 
    | Content-Type                                                                            | Conversion                                                                                                                                                                                         |
    |-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-   | `application/xml`, `text/xml`, or an `application/` or `text/` subtype ending in `.xml`, `+xml` or `-xml`, e.g. `application/atom+xml` | Parsed as XML. When the declared type is a record, an array of records, or a union of such types, optionally with `()`, the XML is bound to it as described in rule 11. Otherwise, the type MUST contain `xml`. |
+   | `application/xml`, `text/xml`, or an `application/` or `text/` subtype ending in `.xml`, `+xml` or `-xml`, e.g. `application/atom+xml` | Parsed as XML, decoded with the `charset` parameter of the `Content-Type` when it has one. When the declared type is a record, an array of records, or a union of such types, optionally with `()`, the XML is bound to it as described in rule 11. Otherwise, the type MUST contain `xml`. |
    | `text/plain`, a `text/` subtype ending in `.plain`, `+plain` or `-plain`, `application/x-www-form-urlencoded`, or an `application/` subtype ending in `.x-www-form-urlencoded`, `+x-www-form-urlencoded` or `-x-www-form-urlencoded` | Read as text. The value is bound to `string` or a finite string type as is, or to `byte[]` as UTF-8 bytes. A form media type bound to `map<string>` is decoded as a form, a name that occurs more than once taking its last value; a body that is not a valid form results in a `PayloadBindingError`. An empty body is handled by rule 5. |
    | `application/octet-stream`, or an `application/` subtype ending in `.octet-stream`, `+octet-stream` or `-octet-stream` | Read as bytes. The type MUST be `byte[]`. |
    | `application/json`, `text/json`, or an `application/` or `text/` subtype ending in `.json`, `+json` or `-json`, e.g. `application/problem+json` | Parsed as JSON and converted to the declared type. |
-   | Absent, or any other media type                                                         | Chosen by the declared type: `string` is read as text, `xml` is parsed as XML, `byte[]` is read as bytes, and any other type is parsed as JSON.                                                    |
+   | Absent, or any other media type                                                         | Chosen by the declared type, looking through a type reference and the nilable form of a type: a string type (`string`, `string:Char` or a finite string type) is read as text, an `xml` type is parsed as XML, `byte[]` is read as bytes, and any other type is parsed as JSON. |
 
 4. When the body cannot be converted to the declared type, the result is a `PayloadBindingError` (`400 Bad Request`). A request is never rejected with `415 Unsupported Media Type` because of its payload. Only `consumes` causes `415 Unsupported Media Type`.
 5. When the body is empty, a parameter of a nilable type is `()`. Otherwise, the result is a `PayloadBindingError` (`400 Bad Request`). A default value of the payload parameter is not used. As an exception, an empty body binds a parameter of type `byte[]` or `byte[]?` to `[]`.

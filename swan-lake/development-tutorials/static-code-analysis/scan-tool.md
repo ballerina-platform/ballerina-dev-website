@@ -9,7 +9,7 @@ active: scan-tool
 The Ballerina scan tool is a static code analysis tool that performs analysis on Ballerina projects and identifies
 potential code smells, bugs, and vulnerabilities without executing them.
 
-> **Note:** Ballerina scan is an experimental feature, and its rule set is small for two separate reasons. The tool itself is still growing, and the language already closes off several weakness classes that other static analysis tools must detect at scan time, because the compiler rejects them outright. See [Language guarantees](/learn/language-guarantees/) for what the compiler enforces.
+> **Note:** The scan tool's rule set is deliberately focused. Ballerina already closes off several weakness classes that other static analysis tools must detect at scan time, because the compiler rejects them outright. The scan tool complements the compiler with rules for code smells, bugs, and vulnerabilities. See [Language guarantees](/learn/language-guarantees/) for what the compiler enforces.
 
 This page shows how to install the tool, run a scan, and read its results.
 

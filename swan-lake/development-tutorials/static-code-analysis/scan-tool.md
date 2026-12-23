@@ -21,7 +21,7 @@ Execute the command below to pull the scan tool from [Ballerina Central](https:/
 $ bal tool pull scan
 ```
 
-This page describes the latest version of the scan tool, which is compatible with Ballerina 2201.13.2 (Swan Lake Update 13) and later. To update an earlier installation, run `bal tool update scan`.
+`bal tool pull scan` installs the latest scan tool version compatible with your Ballerina distribution: 1.1.x for Ballerina 2201.13.2 (Swan Lake Update 13) and later, or 1.0.x for Ballerina 2201.12.x (Swan Lake Update 12). This page describes 1.1.x. Version 1.0.x has the same options and reports, but does not scan workspaces, does not have the rules `ballerina:13` and `ballerina:14`, and does not provide the scan for the editor. To update an earlier installation, run `bal tool update scan`.
 
 To verify the installation and check the version:
 
@@ -228,7 +228,7 @@ information:
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
-    "fileName": "main.bal",
+    "fileName": "bal_scan_demo/main.bal",
     "filePath": "/home/user/bal-scan-demo/main.bal",
     "message": "`checkpanic` panics if `parseCount(\"12\")` returns an error.",
     "hint": "Use `check` to return the error to the caller, or handle the error explicitly, instead of `checkpanic`.",

@@ -284,7 +284,7 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - uses: ballerina-platform/scan-ballerina@v0
+      - uses: ballerina-platform/scan-ballerina@v1
         with:
           platforms: github-code-scanning
 ```
@@ -306,7 +306,7 @@ steps:
   - uses: actions/checkout@v4
     with:
       fetch-depth: 0
-  - uses: ballerina-platform/scan-ballerina@v0
+  - uses: ballerina-platform/scan-ballerina@v1
     with:
       platforms: sonarqube
       platform-config: |

@@ -20,6 +20,7 @@ cp -r ./out/learn/observability/* ./out/learn
 cp -r ./out/learn/test-document-the-code/* ./out/learn
 cp -r ./out/learn/source-code-dependencies/* ./out/learn
 cp -r ./out/learn/ballerina-persist/* ./out/learn
+cp -r ./out/learn/persist-data-service/* ./out/learn
 cp -r ./out/learn/run-in-the-cloud/* ./out/learn
 cp -r ./out/learn/deployment-guide/* ./out/learn
 cp -r ./out/learn/static-code-analysis/* ./out/learn
@@ -38,7 +39,7 @@ cp ./out/404/index.html ./out/404.html
 
 #Remove duplicated files
 rm -rf ./out/learn/development-tutorials/ ./out/learn/integration/ ./out/learn/integration-tools/ ./out/learn/ai-integrations/ ./out/learn/troubleshoot-the-runtime/ ./out/policies/ ./out/learn/references/ .out/learn/resources/
-rm -rf ./out/learn/build-a-graalvm-executable ./out/learn/ballerina-repositories/ ./out/learn/configurability/ ./out/learn/java-interoperability/ ./out/learn/test-document-the-code/ ./out/learn/source-code-dependencies/ ./out/learn/ballerina-persist/ ./out/learn/build-and-run/ ./out/learn/observability/ ./out/learn/featured-scenarios/ ./out/learn/learn-the-language/* ./out/learn/build-ai-applications/ ./out/learn/run-in-the-cloud/ ./out/learn/deployment-guide/ ./out/learn/static-code-analysis/ ./out/learn/additional-tools/
+rm -rf ./out/learn/build-a-graalvm-executable ./out/learn/ballerina-repositories/ ./out/learn/configurability/ ./out/learn/java-interoperability/ ./out/learn/test-document-the-code/ ./out/learn/source-code-dependencies/ ./out/learn/ballerina-persist/ ./out/learn/persist-data-service/ ./out/learn/build-and-run/ ./out/learn/observability/ ./out/learn/featured-scenarios/ ./out/learn/learn-the-language/* ./out/learn/build-ai-applications/ ./out/learn/run-in-the-cloud/ ./out/learn/deployment-guide/ ./out/learn/static-code-analysis/ ./out/learn/additional-tools/
 
 
 #Edit the sitemap
@@ -54,6 +55,7 @@ sed -i '' 's/policies\///g' ./out/sitemap.xml
 sed -i '' 's/build-a-graalvm-executable\///g' ./out/sitemap.xml
 sed -i '' 's/\/ballerina-repositories\//\//g' ./out/sitemap.xml
 sed -i '' 's/ballerina-persist\///g' ./out/sitemap.xml
+sed -i '' 's/persist-data-service\///g' ./out/sitemap.xml
 sed -i '' 's/java-interoperability\///g' ./out/sitemap.xml
 sed -i '' 's/test-document-the-code\///g' ./out/sitemap.xml
 sed -i '' 's/source-code-dependencies\///g' ./out/sitemap.xml

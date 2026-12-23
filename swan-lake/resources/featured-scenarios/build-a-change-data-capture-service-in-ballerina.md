@@ -71,11 +71,12 @@ Then restart MySQL to apply the changes.
 
 The user configured in the `mysql:CdcListener` needs more than login access. A user with only the `USAGE` privilege cannot read the binary log, and the listener fails to start.
 
-If you are not using `root`, create a dedicated user and grant the privileges CDC needs:
+If you are not using `root`, create a dedicated user and grant the privileges CDC needs. Replace `<your_password>` with a strong, unique password, and replace `localhost` with your application host if the service runs on another machine:
 
 ```sql
-CREATE USER 'cdc_user'@'%' IDENTIFIED BY 'password';
-GRANT SELECT, RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'cdc_user'@'%';
+CREATE USER 'cdc_user'@'localhost' IDENTIFIED BY '<your_password>';
+GRANT SELECT ON finance_db.* TO 'cdc_user'@'localhost';
+GRANT RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'cdc_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
@@ -270,11 +271,11 @@ service cdc:Service on financeDBListener {
 
 ### Add the credentials
 
-In the package directory, create a new file named `Config.toml` and specify the configurations below to connect to the MySQL database.
+In the package directory, create a new file named `Config.toml` and specify the configurations below to connect to the MySQL database. If you created a dedicated CDC user earlier, use that account's username and password instead of `root`.
 
 ```toml
-username="root"
-password="rootPassword"
+username="cdc_user"
+password="<your_password>"
 ```
 
 ### Execute the `bal run` command

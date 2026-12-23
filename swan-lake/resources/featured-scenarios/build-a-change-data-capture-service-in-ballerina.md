@@ -75,7 +75,7 @@ If you are not using `root`, create a dedicated user and grant the privileges CD
 
 ```sql
 CREATE USER 'cdc_user'@'localhost' IDENTIFIED BY '<your_password>';
-GRANT SELECT ON finance_db.* TO 'cdc_user'@'localhost';
+GRANT SELECT ON `finance\_db`.* TO 'cdc_user'@'localhost';
 GRANT RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'cdc_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
@@ -92,7 +92,7 @@ These are the MySQL privileges. CDC listeners for other databases need different
 
 ### Create necessary tables
 
-Log in to your MySQL server and execute:
+Log in to your MySQL server with an administrative account (such as `root`, not `cdc_user`) and execute:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS finance_db;
@@ -271,7 +271,7 @@ service cdc:Service on financeDBListener {
 
 ### Add the credentials
 
-In the package directory, create a new file named `Config.toml` and specify the configurations below to connect to the MySQL database. If you created a dedicated CDC user earlier, use that account's username and password instead of `root`.
+In the package directory, create a new file named `Config.toml` and specify the configurations below to connect to the MySQL database. If you are using `root` instead of the dedicated `cdc_user` account, replace both `username` and `password` with your `root` credentials.
 
 ```toml
 username="cdc_user"

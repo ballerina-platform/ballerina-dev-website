@@ -67,6 +67,28 @@ binlog-row-image=FULL
 
 Then restart MySQL to apply the changes.
 
+#### Grant privileges to the CDC user
+
+The user configured in the `mysql:CdcListener` needs more than login access. A user with only the `USAGE` privilege cannot read the binary log, and the listener fails to start.
+
+If you are not using `root`, create a dedicated user and grant the privileges CDC needs:
+
+```sql
+CREATE USER 'cdc_user'@'%' IDENTIFIED BY 'password';
+GRANT SELECT, RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'cdc_user'@'%';
+FLUSH PRIVILEGES;
+```
+
+- `SELECT` lets the listener read rows from the captured tables when it takes a snapshot.
+- `RELOAD` lets it take the lock used for a consistent snapshot.
+- `SHOW DATABASES` lets it list the databases to snapshot.
+- `REPLICATION SLAVE` lets it connect to and read the binary log.
+- `REPLICATION CLIENT` lets it check the binary log status and position.
+
+> **Note:** On hosted MySQL such as Amazon RDS or Aurora, where a global read lock is not allowed, the snapshot uses table-level locks instead. Grant `LOCK TABLES` as well in that case.
+
+These are the MySQL privileges. CDC listeners for other databases need different grants, so check the documentation for your database if you are not using MySQL.
+
 ### Create necessary tables
 
 Log in to your MySQL server and execute:

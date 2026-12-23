@@ -182,6 +182,16 @@ export function CdcService({ codeSnippets }) {
         </li>
       </ul>
 
+      <p>
+        The user in the <code>mysql:CdcListener</code> configuration needs
+        the <code>SELECT</code>, <code>RELOAD</code>,{" "}
+        <code>SHOW DATABASES</code>, <code>REPLICATION SLAVE</code>, and{" "}
+        <code>REPLICATION CLIENT</code> privileges. A user with only the{" "}
+        <code>USAGE</code> privilege cannot read the binary log, and the
+        listener fails to start. If you use a dedicated user instead of{" "}
+        <code>root</code>, grant these privileges before running the example.
+      </p>
+
       <p>Run the program by executing the following command.</p>
 
       <Row

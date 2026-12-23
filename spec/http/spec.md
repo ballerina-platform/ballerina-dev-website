@@ -571,7 +571,7 @@ For example, for the service in the example of [Resource selection](#63-resource
 
 1. The value of a path parameter is the matched segment, percent-decoded once. A `+` in the segment is not decoded to a space. A malformed percent-escape, such as `%zz` or a trailing `%`, results in a `PathParameterBindingError` (`400 Bad Request`).
 2. The value of a rest parameter is the list of the matched segments, each percent-decoded once.
-3. The value is converted to the declared type. An `int` value is an optional sign followed by decimal digits. A `float` or `decimal` value is an optional sign followed by a decimal floating-point literal of the Ballerina language without a type suffix, e.g. `1.5` or `2e3`; `NaN`, `Infinity`, hexadecimal forms and the `f` and `d` suffixes are not accepted. A `boolean` value is `true` or `false`, case-insensitively; any other value cannot be converted.
+3. The value is converted to the declared type. An `int` value is an optional sign followed by decimal digits. A `float` or `decimal` value is an optional sign followed by a decimal floating-point literal of the Ballerina language without a type suffix, e.g. `1.5` or `2e3`, or an integer; leading zeros, as in `01.5`, are accepted; `NaN`, `Infinity`, hexadecimal forms and the `f` and `d` suffixes are not accepted. A `boolean` value is `true` or `false`, case-insensitively; any other value cannot be converted.
 4. When the value cannot be converted, the result is a `PathParameterBindingError` (`400 Bad Request`). When the declared type is a finite type, any value that does not convert to a member of it, whether parsable or not, results in a `ResourceNotFoundError` (`404 Not Found`).
 5. When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `ResourcePathValidationError` (`400 Bad Request`).
 
@@ -693,7 +693,7 @@ The name of a query parameter is the `name` field of its `@http:Query` annotatio
    - If the parameter has a default value, the default value is used.
    - Otherwise, if the type is nilable and either `treatNilableAsOptional` is `true` or the name is present without `=`, the parameter is `()`.
    - Otherwise, the result is a `QueryParameterBindingError` (`400 Bad Request`).
-6. When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `QueryParameterValidationError` (`400 Bad Request`).
+6. When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `QueryParameterValidationError` (`400 Bad Request`). The default value used for an absent parameter (rule 5) is not validated.
 7. Query parameters of the request that have no corresponding parameter are ignored. They are available through `Request.getQueryParams()`.
 
 For example, for a resource `get albums(string? artist, int[] ids = [], int 'limit = 10)` and the default `treatNilableAsOptional`:
@@ -720,9 +720,10 @@ For example, for a resource `get albums(string? artist, int[] ids = [], int 'lim
    - A field of a nilable type whose header is a single line with an empty value is `()`, whatever the value of `treatNilableAsOptional`.
    - A field of a nilable type whose header is absent is `()` when `treatNilableAsOptional` is `true`.
    - Default values of the fields are not used, so a field of a type that is not nilable whose header is absent cannot be bound, even when it has a default value.
+   - When none of the headers of the fields is in the request and the record parameter has a default value, the default value of the parameter is used, as in rule 5. When only some of them are, the parameter is bound from those, and the rules above apply to the others.
    - When a field cannot be bound because its header is absent or empty, the parameter is `()` if the record parameter is nilable, and otherwise the result is a `HeaderBindingError` (`400 Bad Request`). With `treatNilableAsOptional` set to `false`, this includes a field of a nilable type whose header is absent.
    - When the value of a field cannot be converted, the result is a `HeaderBindingError` (`400 Bad Request`), even when the record parameter is nilable.
-7. When a value cannot be converted, the result is a `HeaderBindingError` (`400 Bad Request`). When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `HeaderValidationError` (`400 Bad Request`).
+7. When a value cannot be converted, the result is a `HeaderBindingError` (`400 Bad Request`). When `validation` is enabled, the constraints of the declared type are validated. A violation results in a `HeaderValidationError` (`400 Bad Request`). The default value used for an absent header (rule 5) is not validated.
 
 For example, for a resource `get albums(@http:Header {name: "X-Request-Id"} string? requestId, @http:Header string[] accept)`:
 
@@ -738,11 +739,11 @@ For example, for a resource `get albums(@http:Header {name: "X-Request-Id"} stri
 
    | Content-Type                                                                            | Conversion                                                                                                                                                                                         |
    |-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-   | `application/xml`, `text/xml`, or an `application/` or `text/` subtype ending in `.xml`, `+xml` or `-xml`, e.g. `application/atom+xml` | Parsed as XML. When the declared type is a record, an array of records, or a union of such types, optionally with `()`, the XML is bound to it as described in rule 11. Otherwise, the type MUST contain `xml`. |
+   | `application/xml`, `text/xml`, or an `application/` or `text/` subtype ending in `.xml`, `+xml` or `-xml`, e.g. `application/atom+xml` | Parsed as XML, decoded with the `charset` parameter of the `Content-Type` when it has one. When the declared type is a record, an array of records, or a union of such types, optionally with `()`, the XML is bound to it as described in rule 11. Otherwise, the type MUST contain `xml`. |
    | `text/plain`, a `text/` subtype ending in `.plain`, `+plain` or `-plain`, `application/x-www-form-urlencoded`, or an `application/` subtype ending in `.x-www-form-urlencoded`, `+x-www-form-urlencoded` or `-x-www-form-urlencoded` | Read as text. The value is bound to `string` or a finite string type as is, or to `byte[]` as UTF-8 bytes. A form media type bound to `map<string>` is decoded as a form, a name that occurs more than once taking its last value; a body that is not a valid form results in a `PayloadBindingError`. An empty body is handled by rule 5. |
    | `application/octet-stream`, or an `application/` subtype ending in `.octet-stream`, `+octet-stream` or `-octet-stream` | Read as bytes. The type MUST be `byte[]`. |
    | `application/json`, `text/json`, or an `application/` or `text/` subtype ending in `.json`, `+json` or `-json`, e.g. `application/problem+json` | Parsed as JSON and converted to the declared type. |
-   | Absent, or any other media type                                                         | Chosen by the declared type: `string` is read as text, `xml` is parsed as XML, `byte[]` is read as bytes, and any other type is parsed as JSON.                                                    |
+   | Absent, or any other media type                                                         | Chosen by the declared type, looking through a type reference and the nilable form of a type: a string type (`string`, `string:Char` or a finite string type) is read as text, an `xml` type is parsed as XML, `byte[]` is read as bytes, and any other type is parsed as JSON. |
 
 4. When the body cannot be converted to the declared type, the result is a `PayloadBindingError` (`400 Bad Request`). A request is never rejected with `415 Unsupported Media Type` because of its payload. Only `consumes` causes `415 Unsupported Media Type`.
 5. When the body is empty, a parameter of a nilable type is `()`. Otherwise, the result is a `PayloadBindingError` (`400 Bad Request`). A default value of the payload parameter is not used. As an exception, an empty body binds a parameter of type `byte[]` or `byte[]?` to `[]`.
@@ -1198,6 +1199,7 @@ A `Client` sends requests to one remote endpoint, given by a URL, and binds the 
 1. When the URL has no scheme, `https://` is used if `secureSocket` or `auth` is configured, and `http://` otherwise.
 2. A malformed URL, a URL whose scheme is not `http` or `https`, or any invalid configuration value, makes the initialization return a `ClientError`.
 3. When `secureSocket` or `auth` is configured and the URL uses `http://`, a warning is printed to the standard error stream, and the TLS configuration is ignored.
+4. The initialization does not request the access token of an `OAuth2GrantConfig`: the token is first requested by the first call, as described in rule 2 of [Client authentication](#153-client-authentication). An unreachable token endpoint or invalid credentials therefore do not make the initialization fail.
 
 ### 11.3. Configuration
 
@@ -1623,7 +1625,7 @@ Trace logs record the HTTP messages sent and received by listeners and clients. 
 
 1. Console output is written to the standard error stream.
 2. Each record has the form `[yyyy-MM-dd HH:mm:ss,SSS] LEVEL {logger} - message`, with `LEVEL` padded on the right to five characters. The JSON written to a socket destination is not specified.
-3. An invalid configuration, or a socket destination that cannot be connected to, makes the initialization of the module fail.
+3. An invalid configuration, or a socket destination that cannot be connected to, makes the initialization of the module fail. A `port` of `0` is an invalid configuration.
 
 For example, the following `Config.toml` writes trace logs to the console:
 
@@ -1697,8 +1699,8 @@ The `rotation` field of a file destination is a `log:RotationConfig` of the `bal
 1. When `rotation` is absent, the file is not rotated.
 2. The rotation condition is checked before each record is written. The size is that of the file, including content present before the program started. The age is measured from when the file was opened, at startup or at the last rotation. A file can therefore exceed `maxFileSize` by one record.
 3. A rotated file is renamed to `{basename}-{yyyyMMdd-HHmmssSSS}.{extension}`, using the local time zone, and a new file is created. When there are more than `maxBackupFiles` rotated files, the oldest are deleted.
-4. The parent directories of the file are created when they do not exist. The file is locked with a `{path}.lck` file, and startup fails when another process holds the lock.
-5. A `maxFileSize` less than or equal to `0` with a `SIZE_BASED` or `BOTH` policy, a `maxAge` less than or equal to `0` with a `TIME_BASED` or `BOTH` policy, a negative `maxBackupFiles`, and an empty or directory `path` make the initialization of the module fail.
+4. The parent directories of the file are created when they do not exist. The file is locked with a `{path}.lck` file, and startup fails when another process holds the lock, or when another log of the same process, such as the access log and the trace log, uses the same file. This applies with and without `rotation`. The `path` is used as written: no character, such as `%`, has a special meaning, and the `path` is not trimmed, so leading and trailing spaces are part of the file name.
+5. A `maxFileSize` less than or equal to `0` with a `SIZE_BASED` or `BOTH` policy, a `maxAge` less than or equal to `0` with a `TIME_BASED` or `BOTH` policy, a negative `maxBackupFiles`, and an empty, blank (only whitespace) or directory `path` make the initialization of the module fail.
 
 For example, the following `Config.toml` rotates `logs/access.log` when it reaches 1 MB, renaming it to a file such as `logs/access-20261102-101530120.log`, and keeps the five newest rotated files:
 
@@ -1730,12 +1732,12 @@ The `auth` field of the `ServiceConfig` and `ResourceConfig` annotations secures
    - If the resource has `auth` of type `Scopes`, the configurations of the service are used with their scopes replaced by those scopes.
    - Otherwise, the configurations of the service are used.
 2. Authentication runs after the request interceptors and before the resource. A request without an `Authorization` header results in a `ListenerAuthnError` (`401 Unauthorized`).
-3. The scheme is the first word of the `Authorization` header. The configurations for that scheme are tried in order. The first configuration that authenticates and authorizes the request is used, and the resource is invoked.
+3. The scheme is the first word of the `Authorization` header, matched case-insensitively as required by [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-11.1), so `Basic`, `basic` and `BASIC` are the same scheme. The configurations for that scheme are tried in order. The first configuration that authenticates and authorizes the request is used, and the resource is invoked.
 4. When no configuration authenticates the request, the result is a `ListenerAuthnError` (`401 Unauthorized`). This includes failures of the authentication infrastructure, such as an unreachable introspection endpoint, an LDAP server error or a JWT validation error, which never result in a `5XX` response. When a configuration authenticates the request but does not authorize it, the result is a `ListenerAuthzError` (`403 Forbidden`), and later configurations are not tried.
 5. A request is authorized when the configuration has no scopes, or when at least one scope of the user is equal to one of the configured scopes. The scopes of a JWT are taken from the claim named by `scopeKey` (default `"scope"`), which MAY be a space-separated string or an array. The scopes of an OAuth2 token are taken from the claim of the introspection response named by the `scopeKey` field of `OAuth2IntrospectionConfig` (default `"scope"`), and MUST be a space-separated string. A claim value that is not a string, or a JWT array claim with members that are not strings, does not authorize the request. A user of a user store without scopes is not authorized.
 6. An inactive OAuth2 token results in a `ListenerAuthnError` (`401 Unauthorized`).
 7. The errors of rules 2 to 6 are handled as described in [Error handling](#10-error-handling), and are visible to error interceptors as `ListenerAuthnError` and `ListenerAuthzError`.
-8. A `401 Unauthorized` response has a `WWW-Authenticate` header with a challenge for each authentication scheme of the configurations of the resource: `Basic` for user store configurations and `Bearer` for JWT and OAuth2 configurations, as required by [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2).
+8. A `401 Unauthorized` response of rules 2 to 6 has a `WWW-Authenticate` header with a challenge for each authentication scheme of the configurations of the resource, as required by [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2): `Basic` for user store configurations and `Bearer` for JWT and OAuth2 configurations. Each scheme has one challenge, even when several configurations use it. The `Basic` challenge has the `realm` parameter that [RFC 7617](https://www.rfc-editor.org/rfc/rfc7617#section-2) requires, with the fixed value `Ballerina` (`Basic realm="Ballerina"`), and the `Bearer` challenge is the scheme name without parameters, as [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750#section-3) allows. The header applies to every such `401 Unauthorized`: a missing `Authorization` header, an unsupported scheme and a failed authentication. A `403 Forbidden` response has no `WWW-Authenticate` header. A resource with an empty `auth` array (rule 10) has no scheme, so its `401 Unauthorized` response has no `WWW-Authenticate` header.
 
 9. A resource with `auth` of type `Scopes` in a service without `auth` has no configurations, so its requests are not authenticated.
 10. An empty `auth` array, `auth: []`, authenticates no request, so every request is rejected with a `ListenerAuthnError` (`401 Unauthorized`).
@@ -1831,7 +1833,7 @@ The `auth` field of a client configuration is one of the following. The correspo
 | `OAuth2GrantConfig` (client credentials, password, refresh token or JWT bearer grant) | `ClientOAuth2Handler` | `Authorization: Bearer <access token>`         |
 
 1. The header is set on each request, replacing an `Authorization` header set by the caller. It is not set on requests to redirect locations unless `allowAuthHeaders` is `true`, as described in rule 5 of [Redirects](#116-redirects).
-2. When the header cannot be created, e.g. because an access token cannot be obtained, the call returns a `ClientAuthError` and the request is not sent.
+2. When the header cannot be created, e.g. because an access token cannot be obtained, the call returns a `ClientAuthError` and the request is not sent. The access token of an `OAuth2GrantConfig` is first requested by the first call, not when the client is created, and a failed request for it is repeated by the next call.
 3. The caching and refreshing of tokens is provided by the `ballerina/jwt` and `ballerina/oauth2` modules. A `401 Unauthorized` response does not cause a token to be refreshed.
 
 #### 15.3.1. Example: OAuth2 client credentials
@@ -1948,7 +1950,7 @@ The compiler plugin provides the following rules to the Ballerina static code an
 | `ballerina/http:11` | VULNERABILITY | HIGH     | A JSON Web Token validator omits signature, issuer or audience verification.                                                                                         |
 | `ballerina/http:12` | VULNERABILITY | MEDIUM   | A listener authentication configuration authenticates callers without requiring any authorization scopes.                                                            |
 | `ballerina/http:13` | VULNERABILITY | HIGH     | A service accepts credentials over a listener that has no TLS configuration.                                                                                         |
-| `ballerina/http:14` | VULNERABILITY | MEDIUM   | A caller redirect target is derived from user input, allowing redirection to an arbitrary site.                                                                      |
+| `ballerina/http:14` | VULNERABILITY | MEDIUM   | A caller redirect target is derived from user input.                                                                                                                 |
 | `ballerina/http:15` | VULNERABILITY | MEDIUM   | A listener accepts request bodies of unlimited size.                                                                                                                 |
 | `ballerina/http:16` | VULNERABILITY | MEDIUM   | A response that requires authentication may be stored by a shared cache.                                                                                             |
 | `ballerina/http:17` | VULNERABILITY | LOW      | The server response header discloses a product version.                                                                                                              |

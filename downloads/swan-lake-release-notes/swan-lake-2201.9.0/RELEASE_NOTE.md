@@ -666,7 +666,7 @@ All listed connectors have been released under new major versions, featuring sig
 
 #### `confluent.cavroserdes` package
 
-- Introduced support for serializing and deserializing data using Avro schemas stored in the Confluent Schmema Registry.
+- Introduced support for serializing and deserializing data using Avro schemas stored in the Confluent Schema Registry.
 
 #### `confluent.cregistry` package
 
@@ -1199,7 +1199,7 @@ To view bug fixes, see the GitHub milestone for Swan Lake Update 9 (2201.9.0) of
     // under the License.
 
 
-    // this file contains implementaion of the agent code.
+    // this file contains implementation of the agent code.
     // It includes functions for managing the ai client.
 
 
@@ -1242,7 +1242,7 @@ To view bug fixes, see the GitHub milestone for Swan Lake Update 9 (2201.9.0) of
     // specific language governing permissions and limitations
     // under the License.
 
-    // this file contains implementaion of the agent code.
+    // this file contains implementation of the agent code.
     // It includes functions for managing the ai client.
 
     // module imports

@@ -288,7 +288,7 @@ Person p2 = &lt;Person&gt; p; // panics since storage type is Employee
 <li><code>T.convert(v)</code>: Make copy of the value v and set its inherent type to T.</li>
 </ul>
 <h2>Error Handling</h2>
-<p>Ballerina distinguishes two kinds of errors; normal and abnormal errors. Abnormal errors are unusual occurances and they are usually signs of bugs or programmer errors. It is usually not possible to recover from abnormal errors. Normal errors, on the other hand, are recoverable and they are part of your business logic. </p>
+<p>Ballerina distinguishes two kinds of errors; normal and abnormal errors. Abnormal errors are unusual occurrences and they are usually signs of bugs or programmer errors. It is usually not possible to recover from abnormal errors. Normal errors, on the other hand, are recoverable and they are part of your business logic. </p>
 <p>Normal errors can be returned from functions, workers and resources hence have an explicit control flow. They are also statically type checked. Abnormal errors stop the execution of a program unless they are trapped: implicit control flow. Following changes and improvements defines consistent policy on error handling throughout the language. Also, these changes have an impact on concurrency features which is explained in the <a href="#concurrency">concurrency section</a>.</p>
 <h3>The error type</h3>
 <p>The error type is a structured basic type which is used only for representing errors. A value of error type contains a reason which is a string identifier for the category of error, a detail which is a frozen mapping providing additional information and a stack trace. Error values are made immutable from this release onwards, since they can propagate across concurrent execution blocks. Allowing them to be mutable can be dangerous.</p>
@@ -353,7 +353,7 @@ io:println(personName + “ “ + age);
 
 <h2>Concurrency</h2>
 <p>Ballerina has built in support for concurrency. <code>worker</code> and <code>start</code> creates new concurrent flows. <code>wait</code>, <code>-&gt;</code> (send), <code>&lt;-</code> (receive), and &lsquo;flush&rsquo; constructs offer flow control and communication between concurrent flows. <code>lock</code> construct can be used to achieve safe concurrent access.</p>
-<p>Ballerina execution model is based on &lsquo;strands&rsquo; that are lightweight execution flows. Strands may run parallely and scheduled by the runtime. Strands are represented by <code>futures</code> in the language.</p>
+<p>Ballerina execution model is based on &lsquo;strands&rsquo; that are lightweight execution flows. Strands may run in parallel and scheduled by the runtime. Strands are represented by <code>futures</code> in the language.</p>
 <h3>Start</h3>
 <p>Start executes a given function in a new strand, resulting a new <code>future</code>. This <code>future</code> can be used to interact with the concurrent execution flow.</p>
 <h3>Workers and Fork</h3>
@@ -895,7 +895,7 @@ The runtime implementation doesn’t enforce the &ldquo;detail&rdquo; value of a
 <h2>Expressions</h2>
 <p>In this release, <code>const</code> support is only added for <code>boolean</code> literals, <code>int</code> literals, floating point literals, and <code>string</code> literals.</p>
 <p>The current implementation uses different interpolation syntax <code>{{expr}}</code> instead of <code>${expr}</code> in string templates. Decimal division and remainder operations panic if the second operand is <code>0.0;</code>.</p>
-<p>Iiterator, unfrozenClone, and stackTrace built-in methods are not supported yet.</p>
+<p>Iterator, unfrozenClone, and stackTrace built-in methods are not supported yet.</p>
 <h2>Binding Patterns</h2>
 <p>Error binding pattern is not supported in this release.</p>
 <h1>Getting Started</h1>

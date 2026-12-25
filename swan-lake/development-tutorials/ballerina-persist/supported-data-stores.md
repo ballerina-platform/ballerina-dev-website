@@ -234,7 +234,7 @@ database = ""
 defaultSchema = ""
 ```
 
-Additionally, you can set values for the following advanced configuration parameters in the `Config.toml` file in your project to use the PostgreSQL data store. For more information on these parameters, see the [PosgreSQL Connector documentation](https://central.ballerina.io/ballerinax/postgresql/latest#Options).
+Additionally, you can set values for the following advanced configuration parameters in the `Config.toml` file in your project to use the PostgreSQL data store. For more information on these parameters, see the [PostgreSQL Connector documentation](https://central.ballerina.io/ballerinax/postgresql/latest#Options).
 
 #### H2
 

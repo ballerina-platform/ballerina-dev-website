@@ -2,7 +2,7 @@ import ballerina/http;
 
 type Recipient readonly & record {|
     string recpientId;
-    string catergory;
+    string category;
     string contact;
     "EMAIL"|"SMS"|"NOTIFICATION" subscription;
 |};
@@ -21,8 +21,8 @@ final http:Client notificationManagerClient = check new ("http://api.notificatio
 
 service /api/v1 on new http:Listener(8080) {
 
-    resource function post quotes/[string catergory](Message message) returns error? {
-        foreach var {contact, subscription} in recipientList.get(catergory) {
+    resource function post quotes/[string category](Message message) returns error? {
+        foreach var {contact, subscription} in recipientList.get(category) {
             match subscription {
                 "EMAIL" => {
                     _ = check emailManagerClient->/send/[contact].post(message, targetType = http:Response);

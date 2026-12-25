@@ -35,7 +35,7 @@ public function main() returns error?{
     json items = check invoiceData.items;
     io:println("Invoice items: ", items);
 
-    // Fails at runtime if the convertion is not possible.
+    // Fails at runtime if the conversion is not possible.
     json[] itemArr = check items.cloneWithType();
 
     // Results in a nil value if the accessed field is not present.

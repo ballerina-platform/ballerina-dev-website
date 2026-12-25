@@ -8,7 +8,7 @@ keywords: ballerina, installing ballerina, programming language, ballerina insta
 
 [Building the complete Ballerina distribution](#building-the-complete-ballerina-distribution) provides you access to all the main features of Ballerina such as the runtime, corresponding tools, standard library modules etc.
 
->**Info:** However, if you need just a plain Ballerina language build with only the basic language features and the JBallerina Java (Java Introp) API in it, you can [build only the Ballerina Runtime with the tools](#building-only-the-ballerina-runtime-with-the-tools)
+>**Info:** However, if you need just a plain Ballerina language build with only the basic language features and the JBallerina Java (Java Interop) API in it, you can [build only the Ballerina Runtime with the tools](#building-only-the-ballerina-runtime-with-the-tools)
 
 
 ## Set up the prerequisites
@@ -170,7 +170,7 @@ Follow the steps below to build just the Ballerina runtime with the correspondin
 
 ### Test the runtime build
 
-Since this runtime build is just a plain Ballerina language build, you only have the basic language features and JBallerina Java (Java Introp) API in it.
+Since this runtime build is just a plain Ballerina language build, you only have the basic language features and JBallerina Java (Java Interop) API in it.
 
 Therefore, follow the steps below to write a basic Ballerina program using only those functionalities to test the runtime build.
 

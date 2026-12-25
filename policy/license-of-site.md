@@ -28,7 +28,7 @@ There are several typical ways in which this might apply:
 ### Exact reproductions
 If your online work exactly reproduces text or images from this site, in whole or in part, please include a paragraph at the bottom of your page that reads:
 
-Portions of this page are reproduced from work created and shared by Ballerine and used according to terms described in the Creative Commons 3.0 Attribution License.
+Portions of this page are reproduced from work created and shared by Ballerina and used according to terms described in the Creative Commons 3.0 Attribution License.
 
 Also, please link back to the original source page so that readers can refer to it for more information.
 

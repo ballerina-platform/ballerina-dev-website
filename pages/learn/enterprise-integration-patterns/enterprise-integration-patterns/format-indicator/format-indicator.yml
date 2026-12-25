@@ -3,5 +3,5 @@ desc: The Format Indicator will identify the message format based on the version
 category: Message Construction
 index: 23
 helps: The `is` keyword in Ballerina distinguishes between structured types, aiding in distinguishing various message versions.
-tags: ["Format Indicator", "Cannonical Data Model"]
+tags: ["Format Indicator", "Canonical Data Model"]
 link: https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html

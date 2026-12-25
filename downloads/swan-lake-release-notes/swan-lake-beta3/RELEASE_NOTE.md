@@ -695,7 +695,7 @@ The following changes have been introduced.
     org = "ballerinax"
     name = "github"
     version = "2.0.0"
-    distibution = "slbeta3"
+    distribution = "slbeta3"
     ```
     
 ## Developer tools updates

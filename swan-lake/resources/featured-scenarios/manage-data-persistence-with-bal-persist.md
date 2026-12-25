@@ -454,7 +454,7 @@ Compiling source
 Running executable
 ```
 
-> **Info:** This creates an `/employees` endpoint on port 8080, which can be accessed via a browser at http://locahost:8080/employees.
+> **Info:** This creates an `/employees` endpoint on port 8080, which can be accessed via a browser at http://localhost:8080/employees.
 
 ### Try the service
 

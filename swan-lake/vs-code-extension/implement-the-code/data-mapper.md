@@ -165,7 +165,7 @@ Follow the steps below to open the Data Mapper via the Ballerina Visualizer View
 
 2. Click the **+ Add Artifact** button. 
 
-3. Click **Data Mapper** under the **Other Artifcats** section.
+3. Click **Data Mapper** under the **Other Artifacts** section.
 
 <img src="/learn/images/vs-code-extension/visual-programming/datamapper/open-via-visualizer.gif" class="cInlineImage-full"/>
 
@@ -294,7 +294,7 @@ To use the AI-assisted mapping, you must log in to Ballerina Copilot. If you hav
 
 <img src="/learn/images/vs-code-extension/visual-programming/datamapper/auth-for-ai-datamapper.gif" class="cInlineImage-full"/>
 
-#### Generating the AI assited mappings
+#### Generating the AI assisted mappings
 
 After properly logging in, you can use the `Auto Map` button to map the fields in the expression-bodied function.
 

@@ -18,7 +18,7 @@ The interactive visual interfaces provided by the Ballerina VS Code extension en
 
 ## Sequence Diagram and Flow Diagram
 
-The [Ballerina Visulaizer](/learn/vs-code-extension/implement-the-code/ballerina-visualizer-view/) provided by the Ballerina VS Code extension allows you to visualize a program written in Ballerina, as a sequence diagram or a flow diagram. The diagram will display the logic and network interaction of a function or a service resource. You can view and edit these diagrams using the Ballerina VS Code extension.
+The [Ballerina Visualizer](/learn/vs-code-extension/implement-the-code/ballerina-visualizer-view/) provided by the Ballerina VS Code extension allows you to visualize a program written in Ballerina, as a sequence diagram or a flow diagram. The diagram will display the logic and network interaction of a function or a service resource. You can view and edit these diagrams using the Ballerina VS Code extension.
 
 ## Data Mapper
 

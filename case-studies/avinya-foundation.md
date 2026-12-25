@@ -21,7 +21,7 @@ The Avinya Academy team faced several challenges, including those listed below.
 
 - **Creating a holistic platform:** 
 
-    The primary hurdle faced by the Avinya Academy was creating a comprehensive platform that could effectively connect students and educators. This challenge necessitated the incorporation of critical functionalities, including the accurate recording of student attendance, the evaluation of student progress, providing access to learning materials, facilitating efficient class scheduling, enrollements, alumni details maintaining and maintenance tracking . The foundation aimed to build a platform that addressed the current needs and anticipated future requirements, emphasizing the importance of fostering effective communication and collaboration between students and educators.
+    The primary hurdle faced by the Avinya Academy was creating a comprehensive platform that could effectively connect students and educators. This challenge necessitated the incorporation of critical functionalities, including the accurate recording of student attendance, the evaluation of student progress, providing access to learning materials, facilitating efficient class scheduling, enrollments, alumni details maintaining and maintenance tracking . The foundation aimed to build a platform that addressed the current needs and anticipated future requirements, emphasizing the importance of fostering effective communication and collaboration between students and educators.
 
 - **Handling integrations seamlessly:** 
 

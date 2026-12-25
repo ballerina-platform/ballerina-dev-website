@@ -5,7 +5,7 @@ description: Learn how to use Ballerina's built-in test framework to write tests
 keywords: ballerina, programming language, testing
 permalink: /learn/test-ballerina-code/test-services-and-clients/
 active: testing-services-and-clients
-intro: Testing Ballerina services involves sending specific requests to the service using a client and verifying the responses using the assertion functions. The aim is to make sure that the service and client behave as expected when sending and recieving both expected requests and malformed ones.
+intro: Testing Ballerina services involves sending specific requests to the service using a client and verifying the responses using the assertion functions. The aim is to make sure that the service and client behave as expected when sending and receiving both expected requests and malformed ones.
 ---
 
 ## Test services

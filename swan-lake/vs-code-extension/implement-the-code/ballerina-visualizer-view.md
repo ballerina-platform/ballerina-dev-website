@@ -25,7 +25,7 @@ Click the **Show Visualizer** button in the editor group.
 
 Ballerina code can be represented graphically in the following ways.
 
-### Sequence daiagram or flow diagram
+### Sequence diagram or flow diagram
 
 Graphical representations of functions can be viewed as sequence diagrams or flow diagrams. Each function has a lifeline with a start and end, and this lifeline represents the flow of the function logic. Ballerina specifies interactions with remote endpoints through its syntax. These interactions are presented graphically in the diagram view by giving each endpoint a lifeline. 
 

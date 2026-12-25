@@ -2324,6 +2324,10 @@ This is also known as the configuration-driven approach, which is used for simpl
 
 The service configurations are used to define the authentication and authorization configurations. Users can configure the configurations needed for different authentication schemes and configurations needed for authorizations of each authentication scheme. The configurations can be provided at the service level. The auth handler creation and request authentication/authorization are handled internally without user intervention. The requests that succeeded in authentication and/or authorization phases according to the configurations will be passed to the business logic layer.
 
+The declarative auth configurations apply to all the operations of the service. For the queries and the mutations, the `Authorization` header of the HTTP request is validated. For the subscriptions, the `Authorization` header of the WebSocket upgrade request is validated, and the upgrade request is rejected if the validation fails. The validation is done only once per WebSocket connection, when the connection is established.
+
+> **Note:** The declarative auth configurations do not validate the payload of the `connection_init` message. Clients that cannot set the `Authorization` header in the WebSocket upgrade request (e.g. web browsers) cannot subscribe to a service secured using the declarative approach. Use the [imperative approach](#812-imperative-approach) for such cases.
+
 ##### 8.1.1.1 Basic Authentication - File User Store
 
 A GraphQL service can be secured using [Basic Authentication with File User Store](https://github.com/ballerina-platform/module-ballerina-auth/blob/master/docs/spec/spec.md#311-file-user-store) and optionally by enforcing authorization.

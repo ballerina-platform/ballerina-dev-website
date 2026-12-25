@@ -708,7 +708,7 @@ function createPattern(string name) {
 
 ### Unicode property escape
 
-Unicode property escapes allow matching characters based on their Unicode properties. For instance, Unicode property escapes can be used to match emojis, punctuations, letters from specific languages or scripts, etc. 
+Unicode property escapes allow matching characters based on their Unicode properties. For instance, Unicode property escapes can be used to match emojis, punctuation, letters from specific languages or scripts, etc. 
 
 ```ballerina
 // `\p` will match the property value.

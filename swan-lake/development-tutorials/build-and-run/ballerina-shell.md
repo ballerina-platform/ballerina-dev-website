@@ -248,7 +248,7 @@ public function main() {
 =$ /dclns
 | (subtract) function subtract(int a, int b) returns...                        return a - b ;}
 | (add) function add(int a, int b) returns int ...                         return a + b;}
-| (mulitply) function mulitply(int a, int b) returns...                         return a * b;}
+| (multiply) function multiply(int a, int b) returns...                         return a * b;}
 ```
 
 ## Reset the state
@@ -259,7 +259,7 @@ The `/reset` command can be used to clear the current definitions in the memory 
 =$ /dclns
 | (subtract) function subtract(int a, int b) returns...                        return a - b ;}
 | (add) function add(int a, int b) returns int ...                         return a + b;}
-| (mulitply) function mulitply(int a, int b) returns...                         return a * b;}
+| (multiply) function multiply(int a, int b) returns...                         return a * b;}
 
 =$ /reset
 | REPL state was reset.

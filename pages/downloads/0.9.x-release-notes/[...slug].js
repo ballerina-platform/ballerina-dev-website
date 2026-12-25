@@ -115,7 +115,7 @@ export default function PostPage({ frontmatter, content, id }) {
       .catch(console.error);
   }, [fetchData]);
 
-  // Synatax highlighting
+  // Syntax highlighting
   const HighlightSyntax = (code, language) => {
     const [codeSnippet, setCodeSnippet] = React.useState([]);
 

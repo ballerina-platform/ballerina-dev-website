@@ -65,7 +65,7 @@ public function main() returns error? {
         mREQOTE:EDI_REQOTE_Request_for_quote_message quote = check mREQOTE:fromEdiString(quoteText);
         QuoteRequest quoteRequest = check transformQuoteRequest(quote);
 
-        // Get the corresponding account Id and oppurtunity Id from Salesforce.
+        // Get the corresponding account Id and opportunity Id from Salesforce.
         // Create a new Opportunity if an Opportunity with the given name does not exist. 
         stream<Id, error?> accQuery = check salesforce->query(
             string \`SELECT Id FROM Account WHERE Name = '\${quoteRequest.accountName}'\`);

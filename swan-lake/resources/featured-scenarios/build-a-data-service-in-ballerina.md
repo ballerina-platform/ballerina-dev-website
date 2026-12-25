@@ -467,7 +467,7 @@ Running executable
 ```
 
 >**Info:** This creates an `/employees` endpoint on port `8080`, which can 
-be accessed via a browser by visiting `http://locahost:8080/employees`.
+be accessed via a browser by visiting `http://localhost:8080/employees`.
 
 ## Try the service
 

@@ -176,7 +176,7 @@ To view bug fixes, see the [GitHub milestone for 2201.6.0 (Swan Lake)](https://g
 
 #### `constraint` package
 
-- Introduced the `@constriant:Date` annotation to validate date record structures.
+- Introduced the `@constraint:Date` annotation to validate date record structures.
 - Allowed constraint annotations on subtypes.
 
 #### `http` package

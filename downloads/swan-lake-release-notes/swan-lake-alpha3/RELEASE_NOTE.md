@@ -839,7 +839,7 @@ repository = "local"
   - Providing the project path to the run command is now optional. The default source root is the present working directory similar to how the build command works.
   - Program arguments should be followed by the end-of-options delimiter `--`.
 - New and init commands
-  - Introduced creation of the `Pacakge.md` file for a library template. Passing the `--template lib` flag will create the `Package.md` file in addition to the `Ballerina.toml` file and the source BAL files.
+  - Introduced creation of the `Package.md` file for a library template. Passing the `--template lib` flag will create the `Package.md` file in addition to the `Ballerina.toml` file and the source BAL files.
 - Push command
   - Introduced pushing to the local repository. Passing `--repository=local` will push the Ballerina archive (.bala) to the local repository. For information about local repository support, see the [Ballerina Packages Changelist](#ballerina-packages).
 - Run `bal help <command>` to get more information on the command changes.

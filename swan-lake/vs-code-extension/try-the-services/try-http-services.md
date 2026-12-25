@@ -51,6 +51,6 @@ Once you add the above function, the VS Code extension will display a CodeLens c
 
     <img src="/learn/images/vs-code-extension/build-and-try/try-http-services/http-try-it-execute.png" class="cInlineImage-full"/>
 
-You view the reponse as shown below.
+You view the response as shown below.
 
 <img src="/learn/images/vs-code-extension/build-and-try/try-http-services/http-try-it-response.png" class="cInlineImage-full"/>

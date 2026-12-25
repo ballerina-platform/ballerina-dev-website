@@ -61,9 +61,9 @@ public function main() returns error? {
 
     shopify:CustomerList customerList = check shopify->getCustomers(createdAtMin = dateOriginTime, createdAtMax = currentTime);
     shopify:Customer[] customers = customerList?.customers ?: [];
-    mail:Recipient[] recepients = [];
+    mail:Recipient[] recipients = [];
     foreach shopify:Customer customer in customers {
-        recepients.push({
+        recipients.push({
             emailAddress: {
                 address: customer?.email ?: "",
                 name: customer?.first_name ?: ""
@@ -92,7 +92,7 @@ public function main() returns error? {
                         Keep an eye on your inbox as we’ll be sending you the best tips for [product/service]. <br/>
                         Want to get more out of Our Store? <br/> visit our store at Shopify </p>\` 
                 },
-                toRecipients: recepients,
+                toRecipients: recipients,
                 attachments: [attachment]
             },
             saveToSentItems: true

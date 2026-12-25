@@ -45,7 +45,7 @@ To view bug fixes, see the [GitHub milestone for 2201.0.3 (Swan Lake)](https://g
 
 #### Debugger
 
-Added rutime breakpoint verification support. With this improvement, now, the debugger will verify all the valid breakpoint locations in the current debug source. Therefore, all the breakpoints that are set on non-executable lines of code (i.e., Ballerina line comments, documentation , blank lines, declarations, etc.) will be marked as `unverified` in the editor.
+Added runtime breakpoint verification support. With this improvement, now, the debugger will verify all the valid breakpoint locations in the current debug source. Therefore, all the breakpoints that are set on non-executable lines of code (i.e., Ballerina line comments, documentation , blank lines, declarations, etc.) will be marked as `unverified` in the editor.
 
 ### Bug fixes
 

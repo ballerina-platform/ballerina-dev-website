@@ -16,7 +16,7 @@ How to run a test case
     127.0.0.1	api.intuit.com.balmock.io
     ```
 
-3. Run the patten sample
+3. Run the pattern sample
 
     eg:
     ```sh

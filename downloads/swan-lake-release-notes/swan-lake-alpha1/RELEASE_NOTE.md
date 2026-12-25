@@ -519,7 +519,7 @@ The `ballerina/java` module is renamed to `ballerina/jballerina.java`.
 
 ##### Introduction of hierarchical package names
 
-Now, the package name can take the form of `package-name := identifier(.identifer)*` meaning the dot (`.`) is allowed in the package name.
+Now, the package name can take the form of `package-name := identifier(.identifier)*` meaning the dot (`.`) is allowed in the package name.
 
 The following is a valid `Ballerina.toml` file.
 

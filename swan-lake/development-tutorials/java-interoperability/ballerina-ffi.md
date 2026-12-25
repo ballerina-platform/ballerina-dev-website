@@ -478,7 +478,7 @@ Now, look at how a Java exception is converted to a Ballerina error value at run
 The `message`:
 - This is a string identifier for the error category.
 - In this case, the message value is set to the fully-qualified Java class name of the exception.
-    - **Unchecked:** Class name of of the thrown unchecked exception
+    - **Unchecked:** Class name of the thrown unchecked exception
     - **Checked:** Class name of the exception that is declared in the method signature
 
 The `detail`:

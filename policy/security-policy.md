@@ -42,12 +42,16 @@ Here is an overview of our approach to handling vulnerabilities:
 4. The fix will be applied to the affected components and a new version will be released immediately if required.
 5. The reported user is kept updated on the progress of the process. 
 
-## Get acknowledged and rewarded
+<a id="get-acknowledged-and-rewarded"></a>
 
-Your efforts in reporting vulnerabilities or any other issues related to the security of Ballerina will be recognized and honored via the <a target="_blank" href="https://docs.wso2.com/display/Security/WSO2+Security+Reward+and+Acknowledgement+Program">WSO2 security reward and acknowledgement program</a>. 
+## Get acknowledged
+
+Your efforts in reporting vulnerabilities or any other issues related to the security of Ballerina are recognized via the <a target="_blank" href="https://security.docs.choreolabs.com/en/latest/security-reporting/report-security-issues/">Choreo Labs Security Acknowledgement Program</a>. If you are the first to responsibly disclose a previously unknown vulnerability that we confirm, you can be publicly acknowledged for it, if you wish.
+
+Monetary rewards are suspended for reports received from December 25, 2026, 18:30 UTC onwards. These reports will not become eligible for a reward later, even if the reward program resumes. Reports received before that time are assessed under the reward terms that applied when they were received. For details, see <a target="_blank" href="https://security.docs.choreolabs.com/en/latest/security-reporting/report-security-issues/#monetary-rewards-and-acknowledgement">Monetary rewards and acknowledgement</a>.
 
 
->**Note:** The reward program is currently applicable to vulnerabilities reported only in the <a target="_blank" href="https://github.com/ballerina-platform/ballerina-lang/">compiler, runtime, CLI tooling</a>, <a target="_blank" href="https://github.com/ballerina-platform/ballerina-standard-library">standard library</a>, <a target="_blank" href="https://marketplace.visualstudio.com/items?itemName=wso2.ballerina">VS Code extension</a>, and <a target="_blank" href="https://ballerina.io">website</a>.
+>**Note:** The acknowledgement program is currently applicable to vulnerabilities reported only in the <a target="_blank" href="https://github.com/ballerina-platform/ballerina-lang/">compiler, runtime, CLI tooling</a>, <a target="_blank" href="https://github.com/ballerina-platform/ballerina-standard-library">standard library</a>, <a target="_blank" href="https://marketplace.visualstudio.com/items?itemName=wso2.ballerina">VS Code extension</a>, and <a target="_blank" href="https://ballerina.io">website</a>.
 
 ## Security advisories
 

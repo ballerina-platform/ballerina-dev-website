@@ -1,27 +1,24 @@
 ---
 title: Connector contributor guide
-description: This guide will walk you through the process of participating in the Ballerina rewards program - Connector conribution event.
-keywords: ballerina, connector, contribution, guide, rewards program
-intro: This provides a step-by-step guide for contributing to the Ballerina rewards program - Connector conribution event event.
+description: This guide will walk you through the process of contributing a connector to Ballerina.
+keywords: ballerina, connector, contribution, guide
+intro: This provides a step-by-step guide for contributing a connector to Ballerina.
 ---
 
-Welcome to the [Ballerina rewards program](/community/#contribute-and-get-rewarded) - Connector conribution event! We're excited to have you contribute to the Ballerina ecosystem. This guide will walk you through the process of participating in this event and contributing your connector. Please follow the instructions carefully to ensure your contribution is eligible for rewards.
+We're excited to have you contribute to the Ballerina ecosystem. This guide will walk you through the process of contributing your connector.
 
-## Connector categories & rewards
+## Connector categories
 
 You can contribute to one of the following categories:
 
 1. Category 1: Connectors generated via existing OpenAPI specifications
    - Contribution involves creating a connector using a pre-defined OpenAPI spec.
-   - Reward: 60 Credits
 
 2. Category 2: Connectors generated via manually written OpenAPI specifications
    - Contribution requires defining the OpenAPI spec first, followed by generating the connector.
-   - Reward: 80 Credits
 
 3. Category 3: Manually developed (handwritten) connectors
    - Contribution involves building a connector from scratch without relying on an OpenAPI spec, typically for APIs that don’t provide one.
-   - Reward: 100 Credits
 
 ## Contribution process
 
@@ -55,11 +52,9 @@ Ensure all PRs reference the related connector issue in the description to prope
 
 - Ballerina team will review your PRs and may request changes or improvements. Address the feedback and resubmit the PRs as needed.
 
-### Step 6: Completion & rewards
+### Step 6: Completion
 
-- Once all tasks (client, tests, docs, examples) are completed and merged, the Ballerina team will arrange for the rewards.
-
-- **Important**: You must complete all the required steps to be eligible for the full reward. Partial submissions are not eligible for rewards.
+- Your contribution is complete once all tasks (client, tests, docs, examples) are completed and merged.
 
 ## Additional resources
 

@@ -38,7 +38,7 @@ Here is an overview of our approach to handling vulnerabilities:
 
 1. The vulnerability will be reported privately to our security team at <a target="_blank" href="mailto:security@ballerina.io">security@ballerina.io</a>.
 2. Your email will be acknowledged within 24 hours, and you’ll receive a detailed response to your email indicating the next steps in handling your report. You will be updated on the progress. 
-3. In case of a true-positive finding, the reported vulnerability will be confirmed and fixed by the relevant teams at WSO2.
+3. In case of a true-positive finding, the reported vulnerability will be confirmed and fixed by the Ballerina team.
 4. The fix will be applied to the affected components and a new version will be released immediately if required.
 5. The reported user is kept updated on the progress of the process. 
 
@@ -46,12 +46,16 @@ Here is an overview of our approach to handling vulnerabilities:
 
 ## Get acknowledged
 
-Your efforts in reporting vulnerabilities or any other issues related to the security of Ballerina are recognized via the <a target="_blank" href="https://security.docs.choreolabs.com/en/latest/security-reporting/report-security-issues/">Choreo Labs Security Acknowledgement Program</a>. If you are the first to responsibly disclose a previously unknown vulnerability that we confirm, you can be publicly acknowledged for it, if you wish.
+We appreciate the work of security researchers in keeping Ballerina secure. If you are the first to report a confirmed, previously unknown vulnerability in the projects listed below, we will credit you in the related Ballerina security advisory, if you wish.
 
-Monetary rewards are suspended for reports received from December 25, 2026, 18:30 UTC onwards. These reports will not become eligible for a reward later, even if the reward program resumes. Reports received before that time are assessed under the reward terms that applied when they were received. For details, see <a target="_blank" href="https://security.docs.choreolabs.com/en/latest/security-reporting/report-security-issues/#monetary-rewards-and-acknowledgement">Monetary rewards and acknowledgement</a>.
+Ballerina does not currently offer monetary rewards for vulnerability reports. Reports received before December 25, 2026, 18:30 UTC will be assessed under the terms in effect when they were received.
 
+This applies only to vulnerabilities in:
 
->**Note:** The acknowledgement program is currently applicable to vulnerabilities reported only in the <a target="_blank" href="https://github.com/ballerina-platform/ballerina-lang/">compiler, runtime, CLI tooling</a>, <a target="_blank" href="https://github.com/ballerina-platform/ballerina-standard-library">standard library</a>, <a target="_blank" href="https://marketplace.visualstudio.com/items?itemName=wso2.ballerina">VS Code extension</a>, and <a target="_blank" href="https://ballerina.io">website</a>.
+- The compiler, runtime, and CLI tooling (<a target="_blank" href="https://github.com/ballerina-platform/ballerina-lang/">ballerina-lang</a>)
+- The <a target="_blank" href="https://github.com/ballerina-platform/ballerina-standard-library">standard library</a>
+- The <a target="_blank" href="https://marketplace.visualstudio.com/items?itemName=wso2.ballerina">VS Code extension</a>
+- The <a target="_blank" href="https://ballerina.io">Ballerina website</a>
 
 ## Security advisories
 

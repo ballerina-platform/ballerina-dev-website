@@ -67,9 +67,32 @@ binlog-row-image=FULL
 
 Then restart MySQL to apply the changes.
 
+#### Grant privileges to the CDC user
+
+The user configured in the `mysql:CdcListener` needs more than login access. A user with only the `USAGE` privilege cannot read the binary log, and the listener fails to start.
+
+If you are not using `root`, create a dedicated user and grant the privileges CDC needs. Replace `<your_password>` with a strong, unique password, and replace `localhost` with your application host if the service runs on another machine:
+
+```sql
+CREATE USER 'cdc_user'@'localhost' IDENTIFIED BY '<your_password>';
+GRANT SELECT ON `finance\_db`.* TO 'cdc_user'@'localhost';
+GRANT RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'cdc_user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+- `SELECT` lets the listener read rows from the captured tables when it takes a snapshot.
+- `RELOAD` lets it take the lock used for a consistent snapshot.
+- `SHOW DATABASES` lets it list the databases to snapshot.
+- `REPLICATION SLAVE` lets it connect to and read the binary log.
+- `REPLICATION CLIENT` lets it check the binary log status and position.
+
+> **Note:** On hosted MySQL such as Amazon RDS or Aurora, where a global read lock is not allowed, the snapshot uses table-level locks instead. Grant `LOCK TABLES` as well in that case.
+
+These are the MySQL privileges. CDC listeners for other databases need different grants, so check the documentation for your database if you are not using MySQL.
+
 ### Create necessary tables
 
-Log in to your MySQL server and execute:
+Log in to your MySQL server with an administrative account (such as `root`, not `cdc_user`) and execute:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS finance_db;
@@ -248,11 +271,11 @@ service cdc:Service on financeDBListener {
 
 ### Add the credentials
 
-In the package directory, create a new file named `Config.toml` and specify the configurations below to connect to the MySQL database.
+In the package directory, create a new file named `Config.toml` and specify the configurations below to connect to the MySQL database. If you are using `root` instead of the dedicated `cdc_user` account, replace both `username` and `password` with your `root` credentials.
 
 ```toml
-username="root"
-password="rootPassword"
+username="cdc_user"
+password="<your_password>"
 ```
 
 ### Execute the `bal run` command

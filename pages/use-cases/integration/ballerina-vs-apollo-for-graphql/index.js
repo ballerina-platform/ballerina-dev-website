@@ -111,7 +111,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="Unleashing the power of GraphQL APIs: Apollo vs. Ballerina"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

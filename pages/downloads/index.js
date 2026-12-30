@@ -131,13 +131,13 @@ export default function Downloads() {
 
                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={9}>
                   <p>You will be prompted to install the Ballerina Visual Studio Code extension.</p>
-                  <p>For more information, see the <a href="https://wso2.com/ballerina/vscode/" target="_blank" rel="noreferrer">Ballerina Visual Studio Code extension</a>.</p>
+                  <p>For more information, see the <a href="https://choreolabs.com/ballerina/vscode/" target="_blank" rel="noreferrer">Ballerina Visual Studio Code extension</a>.</p>
                </Col>
             </Row>
 
             <Row className={`${styles.downloadsVSCode} ${styles.downloadContentRow}`}>
                <Col xs={12} sm={12} md={12} lg={12}>
-               <p>Run the program by using the Run CodeLens of Visual Studio Code. For more information, see <a href=" https://wso2.com/ballerina/vscode/docs/run-a-program/" target="_blank" rel="noreferrer">Run a program</a>.</p>
+               <p>Run the program by using the Run CodeLens of Visual Studio Code. For more information, see <a href=" https://choreolabs.com/ballerina/vscode/docs/run-a-program/" target="_blank" rel="noreferrer">Run a program</a>.</p>
                </Col>
             </Row>
 

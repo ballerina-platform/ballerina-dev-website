@@ -79,7 +79,7 @@ export default function Pattern(props) {
           name="description"
           content={props.desc}
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

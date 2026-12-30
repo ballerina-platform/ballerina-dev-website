@@ -104,7 +104,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="Ballerina's support for various protocols, availability of connectors, built-in security features, and advanced data transformation capabilities make it the ideal choice for developing back-ends for modern front-ends."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

@@ -25,7 +25,7 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <meta charSet="utf-8" />
-        <meta name="author" content="WSO2 LLC"/>
+        <meta name="author" content="Choreo Labs LLC"/>
 
         <meta httpEquiv='X-Frame-Options' content="SAMEORIGIN"/>
         <meta httpEquiv='Content-Security-Policy' content="frame-ancestors 'none';"/>

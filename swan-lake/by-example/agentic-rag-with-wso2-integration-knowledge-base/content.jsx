@@ -64,7 +64,7 @@ export function AgenticRagWithWso2IntegrationKnowledgeBase({ codeSnippets }) {
         The <code>ballerinax/ai.wso2.integration</code> module provides{" "}
         <code>wso2:CloudKnowledgeBase</code>, an <code>ai:KnowledgeBase</code>{" "}
         backed by a knowledge base on the{" "}
-        <a href="https://wso2.com/integration-platform/docs/">
+        <a href="https://choreolabs.com/integration-platform/docs/">
           WSO2 Integration Platform
         </a>
         . Documents are ingested on the platform, so the application only
@@ -221,7 +221,7 @@ export function AgenticRagWithWso2IntegrationKnowledgeBase({ codeSnippets }) {
         <li>
           <span>&#8226;&nbsp;</span>
           <span>
-            <a href="https://wso2.com/integration-platform/docs/">
+            <a href="https://choreolabs.com/integration-platform/docs/">
               WSO2 Integration Platform documentation
             </a>
           </span>

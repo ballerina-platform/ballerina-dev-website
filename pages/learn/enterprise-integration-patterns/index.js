@@ -130,7 +130,7 @@ export default function PatternList(props) {
           name="description"
           content="Ballerina usage patterns and best practices for implementing enterprise integrations."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

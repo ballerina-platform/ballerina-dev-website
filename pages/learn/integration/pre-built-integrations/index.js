@@ -82,7 +82,7 @@ export default function Learn() {
           name="description"
           content="These pre-built integration samples are built using Ballerina connectors and can be used as a starting point for your integration use cases."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

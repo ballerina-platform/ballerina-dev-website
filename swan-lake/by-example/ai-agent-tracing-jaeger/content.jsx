@@ -463,7 +463,7 @@ export function AiAgentTracingJaeger({ codeSnippets }) {
         <li>
           <span>&#8226;&nbsp;</span>
           <span>
-            <a href="https://wso2.com/integration-platform/docs/genai/develop/agents/observability">
+            <a href="https://choreolabs.com/integration-platform/docs/genai/develop/agents/observability">
               WSO2 Integration Platform: Observability
             </a>
           </span>

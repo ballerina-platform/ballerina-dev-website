@@ -14,7 +14,7 @@ Ballerina provides the flexibility of a general-purpose language with the capabi
 
 ## Service Designers
 
-The interactive visual interfaces provided by the Ballerina VS Code extension enable the [designing and developing of HTTP and GraphQL services](https://wso2.com/ballerina/vscode/docs/design-the-services/) via graphical representations with a limited understanding of the underlying syntax and configurations.
+The interactive visual interfaces provided by the Ballerina VS Code extension enable the [designing and developing of HTTP and GraphQL services](https://choreolabs.com/ballerina/vscode/docs/design-the-services/) via graphical representations with a limited understanding of the underlying syntax and configurations.
 
 ## Sequence Diagram and Flow Diagram
 

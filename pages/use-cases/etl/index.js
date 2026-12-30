@@ -104,7 +104,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="Write code with integration-friendly abstractions."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

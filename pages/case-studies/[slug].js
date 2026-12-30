@@ -162,7 +162,7 @@ export default function PostPage({ frontmatter, content, slug }) {
                         frontmatter.disclaimer && <Row className="pageContentRow innerRow">
                             <Col xs={12}>
                                 <p className="disclaimer">
-                                    The logos and marks used in this page :  {frontmatter.disclaimer}, belong to the respective trademark owners and WSO2 excludes any and all copyrights, trademarks, rights and interests in those logos and marks.
+                                    The logos and marks used in this page :  {frontmatter.disclaimer}, belong to the respective trademark owners and Choreo Labs excludes any and all copyrights, trademarks, rights and interests in those logos and marks.
                                 </p>
                             </Col>
                         </Row>

@@ -108,7 +108,7 @@ export default function Resources(props) {
                     </Col>
 
                     <Col sm={6} md={6} lg={3} className='gy-4'>
-                        <a href='https://lms.wso2.com/collections/ballerina' 
+                        <a href='https://lms.choreolabs.com/collections/ballerina' 
                             className={styles.resourceCardLink}
                             title="Training">
                             {/* <Card className={styles.cardBox}>

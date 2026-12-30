@@ -200,7 +200,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Read EDI files from a given FTP location and create a Salesforce Opportunity"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

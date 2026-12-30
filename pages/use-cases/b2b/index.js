@@ -104,7 +104,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="Ballerina is the only language with native support for B2B integrations. "
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

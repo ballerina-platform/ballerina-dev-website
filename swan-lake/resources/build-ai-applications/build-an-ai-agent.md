@@ -15,7 +15,7 @@ To complete this guide, you need:
 1. Ballerina 2201.13.0 (Swan Lake) or greater. Install [Ballerina](/downloads/).
 2. A text editor
   >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the
-  <a href="https://wso2.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
+  <a href="https://choreolabs.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
 3. A model provider. This guide uses the default model provider; see [Configure model and embedding providers](/learn/configure-model-and-embedding-providers/) to use your own keys.
 
 ## Understand the implementation

@@ -113,7 +113,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="With its robust support, seamless integration with data constructs, and powerful features make Ballerina the top choice for efficient data handling and processing."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

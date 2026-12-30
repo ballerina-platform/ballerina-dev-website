@@ -134,7 +134,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Send an SMS for each new lead in Salesforce"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

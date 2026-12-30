@@ -67,7 +67,7 @@ export default function Certification(props) {
                                 setHoverBtn(false);
                             }}
                         >
-                            <a href={`https://wso2.com/training/certification/certified-ballerina-developer-swan-lake/`} className={styles.viewAll} target="_blank" rel="noreferrer">
+                            <a href={`https://choreolabs.com/training/certification/certified-ballerina-developer-swan-lake/`} className={styles.viewAll} target="_blank" rel="noreferrer">
                                 Get certified <Image src={`${hoverBtn ? linkArrowHoverPath : linkArrowPath}`} width={20} height={20} alt="Left Arrow" />
                             </a>
                         </p >

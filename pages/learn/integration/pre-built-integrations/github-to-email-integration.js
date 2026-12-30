@@ -138,7 +138,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Generate a GitHub issue summary report and email it to a specified email address"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

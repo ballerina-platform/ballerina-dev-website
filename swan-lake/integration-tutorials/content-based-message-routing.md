@@ -186,7 +186,7 @@ Follow the instructions given in this section to develop the service.
 
 5. Define the [HTTP service (REST API)](https://ballerina.io/learn/by-example/#rest-service) that has the resource that accepts user requests, retrieves relevant details from the backend service, and responds to the request.
 
-    - Open the [Ballerina HTTP API Designer](https://wso2.com/ballerina/vscode/docs/design-the-services/http-api-designer) in VS Code.
+    - Open the [Ballerina HTTP API Designer](/learn/vs-code-extension/design-the-services/http-api-designer/) in VS Code.
 
     - Use `/healthcare` as the service path (or the context) of the service, which is attached to the listener listening on port `8290`.
 
@@ -386,7 +386,7 @@ $ bal run hospitalservice.jar
 
 #### Send a request to the service
 
-Use the [Try it](https://wso2.com/ballerina/vscode/docs/try-the-services/try-http-services/) feature to send a request to the service. Specify `surgery` as the path parameter. Use the following as the request payload.
+Use the [Try it](/learn/vs-code-extension/try-the-services/try-http-services/) feature to send a request to the service. Specify `surgery` as the path parameter. Use the following as the request payload.
 
 ```json
 {

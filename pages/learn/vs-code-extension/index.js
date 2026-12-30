@@ -99,7 +99,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="The VS Code extension provides robust language support with visualization and design tools for Ballerina."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

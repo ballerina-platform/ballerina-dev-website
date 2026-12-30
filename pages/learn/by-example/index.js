@@ -148,7 +148,7 @@
            name="description"
            content="Ballerina by Example enables you to have complete coverage over the Ballerina language, while emphasizing incremental learning."
          />
-         <meta name="author" content="WSO2 LLC" />
+         <meta name="author" content="Choreo Labs LLC" />
          <meta
            name="keywords"
            content="hello world, basics, network interaction, working with data, concurrency, transactions, concurrency safety, testing, rest api, rest client, rest api security, rest api advanced, http2, graphql, graphql security, websockets, websocket security, websub, resiliency, listeners, grpc, nats, stan, kafka, rabbitmq, tcp, udp, email, mysql, jdbc, io, security, url, time, cache, log, file, random, task, uuid, xslt, regex, os, xml data, tracing, metrics, code to cloud, function as a service"

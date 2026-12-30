@@ -124,7 +124,7 @@ export default function Integrations({ sections }) {
           name="description"
           content="Connect models and agents to the APIs, data, and workflows your business runs on. Ballerina brings typed integration code together with AI libraries, helping you build applications that retrieve knowledge, use tools, coordinate approvals, and handle failures."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, AI integration, LLM, RAG, AI agents, MCP, human approval, durable workflows, agent evaluation, observability"

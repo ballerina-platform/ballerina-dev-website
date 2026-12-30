@@ -116,7 +116,7 @@ export default function AiAssistedDevelopment({ sections }) {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content={DESCRIPTION} />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, AI-assisted development, copilot, natural programming, drift detection, compile-time code generation"

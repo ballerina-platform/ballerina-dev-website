@@ -112,7 +112,7 @@ export default function AllArchived() {
             <Head>
 
                 <meta name="description" content="Archived Ballerina distribution versions" />
-                <meta name="author" content="WSO2 LLC." />
+                <meta name="author" content="Choreo Labs LLC" />
 
                 <meta name="keywords" content="ballerina, ballerina downloads, release notes, getting started, programming language" />
 

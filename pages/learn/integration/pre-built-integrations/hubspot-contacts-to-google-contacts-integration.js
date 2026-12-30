@@ -117,7 +117,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Sync HubSpot Contacts with Google Contacts"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

@@ -102,7 +102,7 @@ export function RagEmbeddings({ codeSnippets }) {
           your configuration to the <code>Config.toml</code> file. If not
           already logged in, log in to the Ballerina Copilot when prompted. For
           more information on the available embedding providers, see{" "}
-          <a href="https://wso2.com/integration-platform/docs/genai/develop/components/embedding-providers">
+          <a href="https://choreolabs.com/integration-platform/docs/genai/develop/components/embedding-providers">
             Embedding providers for embedding models
           </a>
           .

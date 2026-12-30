@@ -67,7 +67,7 @@ $(document).ready(function () {
         '            </div>\n' +
         '        </div>\n' +
         '    <div class="col-xs-12 col-sm-10 col-md-6 col-lg-6 cBallerina-io-right-col">\n' +
-        '        <p>In the creation of Ballerina, we were inspired by so many technologies. Thank you to all that have come before us (and forgive us if we missed one): Java, Go, C, C++, D, Rust, Haskell, Kotlin, Dart, TypeScript, JavaScript, Python, Perl, Flow, Swift, Elm, RelaxNG, NPM, Crates, Maven, Gradle, Kubernetes, Docker, Envoy, Markdown, GitHub and WSO2.</p></div>\n' +
+        '        <p>In the creation of Ballerina, we were inspired by so many technologies. Thank you to all that have come before us (and forgive us if we missed one): Java, Go, C, C++, D, Rust, Haskell, Kotlin, Dart, TypeScript, JavaScript, Python, Perl, Flow, Swift, Elm, RelaxNG, NPM, Crates, Maven, Gradle, Kubernetes, Docker, Envoy, Markdown, GitHub and Choreo Labs.</p></div>\n' +
         '    </div>';
 
     $('#iMainNavigation').append(menu);

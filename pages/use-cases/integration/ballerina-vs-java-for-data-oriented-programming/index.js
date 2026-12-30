@@ -113,7 +113,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="Data-oriented programming encourages representing data in its pure form. Ballerina and Java provide records, which is a language construct that simplifies this pure data representation."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

@@ -69,7 +69,7 @@ export default function CaseStudies({ caseStudies }) {
           name="description"
           content="Discover how Ballerina enhances cloud-native development with real-world examples and applications across various industries."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

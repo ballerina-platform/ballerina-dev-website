@@ -1954,7 +1954,7 @@ The `cors` field is used to configure CORS configurations for the GraphQL servic
 ```ballerina
 @graphql:ServiceConfig {
     cors: {
-        allowOrigins: ["http://www.wso2.com", "http://www.ballerina.io"],
+        allowOrigins: ["http://www.choreolabs.com", "http://www.ballerina.io"],
         allowCredentials: false,
         allowHeaders: ["CORELATION_ID"],
         exposeHeaders: ["X-CUSTOM-HEADER"],

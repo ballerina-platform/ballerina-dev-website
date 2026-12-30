@@ -52,7 +52,7 @@ export default function Learn() {
           name="description"
           content="Ballerina is a comprehensive language that is easy to grasp for anyone with prior programming experience. Start learning with the material below."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

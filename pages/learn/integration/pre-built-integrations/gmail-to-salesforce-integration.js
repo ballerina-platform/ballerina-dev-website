@@ -250,7 +250,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Create a lead for each new marketing email in Gmail"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

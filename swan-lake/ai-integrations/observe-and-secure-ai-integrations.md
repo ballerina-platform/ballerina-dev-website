@@ -55,7 +55,7 @@ To complete this guide, you need:
 
 5. A text editor.
 
-    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://wso2.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
+    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://choreolabs.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
 
 6. A command terminal.
 
@@ -373,7 +373,7 @@ For the other grant types, see [HTTP client - OAuth2 client credentials grant ty
 
 ### Give the agent its own identity
 
-The `ballerina/ai` module can also authenticate the agent itself with an identity provider that supports agent identities, such as <a href="https://wso2.com/asgardeo/" target="_blank">Asgardeo</a>. In this model, the agent has an agent ID and a secret, and each tool declares the OAuth2 application and the scopes that it needs. Before the agent runs a tool, it obtains an access token for the tool as the agent, validates the token, checks that the token has the required scopes, and stores the token in the `ai:Context`. The tool reads the token with `ctx.getAccessToken` and sends it to the backend.
+The `ballerina/ai` module can also authenticate the agent itself with an identity provider that supports agent identities, such as <a href="https://choreolabs.com/asgardeo/" target="_blank">Asgardeo</a>. In this model, the agent has an agent ID and a secret, and each tool declares the OAuth2 application and the scopes that it needs. Before the agent runs a tool, it obtains an access token for the tool as the agent, validates the token, checks that the token has the required scopes, and stores the token in the `ai:Context`. The tool reads the token with `ctx.getAccessToken` and sends it to the backend.
 
 The following example shows the `getClaimStatus` tool and the agent configured for agent identity.
 

@@ -100,7 +100,7 @@ export default function Integrations({ samples }) {
           name="description"
           content="The ultimate toolset for seamless microservices development."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language, microservices"

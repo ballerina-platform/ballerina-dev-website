@@ -21,7 +21,7 @@ To complete this tutorial, you need:
 
 1. [Ballerina 2201.13.4 (Swan Lake)](/downloads/) or greater
 2. A text editor
-    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://wso2.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
+    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://choreolabs.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
 3. The <a href="https://docs.temporal.io/cli" target="_blank">Temporal CLI</a> to run a local workflow engine
 4. A command terminal
 

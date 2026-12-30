@@ -75,7 +75,7 @@ export function RagWso2CloudKnowledgeBaseRetrieval({ codeSnippets }) {
         </a>{" "}
         module implements it with <code>wso2:CloudKnowledgeBase</code>, which
         retrieves from a knowledge base hosted on the{" "}
-        <a href="https://wso2.com/integration-platform/docs/">
+        <a href="https://choreolabs.com/integration-platform/docs/">
           WSO2 Integration Platform
         </a>
         . The platform ingests and embeds the documents, so the application only
@@ -107,12 +107,12 @@ export function RagWso2CloudKnowledgeBaseRetrieval({ codeSnippets }) {
           Note:
           <br />• This example only retrieves. Before you run it, create the
           knowledge base and ingest your documents on the{" "}
-          <a href="https://wso2.com/integration-platform/docs/">
+          <a href="https://choreolabs.com/integration-platform/docs/">
             WSO2 Integration Platform
           </a>
           . For the generative AI components of the platform, including the
           default WSO2 model provider, see the{" "}
-          <a href="https://wso2.com/integration-platform/docs/genai/develop/components/model-providers">
+          <a href="https://choreolabs.com/integration-platform/docs/genai/develop/components/model-providers">
             WSO2 Integration Platform documentation
           </a>
           .<br />• Add the knowledge base URL and token to the{" "}
@@ -334,7 +334,7 @@ export function RagWso2CloudKnowledgeBaseRetrieval({ codeSnippets }) {
         <li>
           <span>&#8226;&nbsp;</span>
           <span>
-            <a href="https://wso2.com/integration-platform/docs/">
+            <a href="https://choreolabs.com/integration-platform/docs/">
               WSO2 Integration Platform documentation
             </a>
           </span>
@@ -344,7 +344,7 @@ export function RagWso2CloudKnowledgeBaseRetrieval({ codeSnippets }) {
         <li>
           <span>&#8226;&nbsp;</span>
           <span>
-            <a href="https://wso2.com/integration-platform/docs/genai/develop/components/model-providers">
+            <a href="https://choreolabs.com/integration-platform/docs/genai/develop/components/model-providers">
               WSO2 Integration Platform: Model providers
             </a>
           </span>

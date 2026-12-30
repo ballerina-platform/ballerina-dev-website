@@ -121,7 +121,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Create a new contact in Salesforce for each new row added to a Google Sheet"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

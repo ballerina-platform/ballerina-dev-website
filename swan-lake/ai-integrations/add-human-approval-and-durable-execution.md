@@ -70,7 +70,7 @@ To complete this guide, you need:
 
 4. A text editor.
 
-    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://wso2.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
+    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://choreolabs.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
 
 5. A command terminal.
 

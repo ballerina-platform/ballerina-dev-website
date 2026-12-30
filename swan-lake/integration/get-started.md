@@ -18,7 +18,7 @@ intro: Let’s set up a Ballerina development environment and write a simple Bal
 
 Set up a text editor to write Ballerina code.
 
->**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the Ballerina VS Code extension installed. For more information about the features of this extension, check <a href="https://wso2.com/ballerina/vscode/docs/" target="_blank">Ballerina VS Code extension documentation</a>.
+>**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the Ballerina VS Code extension installed. For more information about the features of this extension, check <a href="https://choreolabs.com/ballerina/vscode/docs/" target="_blank">Ballerina VS Code extension documentation</a>.
 
 Let's create a Ballerina program that prints `Hello, World!`.
 

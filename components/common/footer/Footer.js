@@ -96,13 +96,13 @@ export default function Footer(props) {
           </Col>
 
           <Col xs={12} sm={12} md={6} lg={6} className={styles.inspire}>
-            <p>In the creation of Ballerina, we were inspired by many technologies. Thank you to all that have come before us (and forgive us if we missed one): Java, Go, C, C++, D, Rust, Haskell, Kotlin, Dart, TypeScript, JavaScript, Python, Perl, Flow, Swift, Elm, RelaxNG, NPM, Crates, Maven, Gradle, Kubernetes, Docker, Envoy, Markdown, GitHub, and WSO2.</p>
+            <p>In the creation of Ballerina, we were inspired by many technologies. Thank you to all that have come before us (and forgive us if we missed one): Java, Go, C, C++, D, Rust, Haskell, Kotlin, Dart, TypeScript, JavaScript, Python, Perl, Flow, Swift, Elm, RelaxNG, NPM, Crates, Maven, Gradle, Kubernetes, Docker, Envoy, Markdown, GitHub, and Choreo Labs.</p>
           </Col>
         </Row>
 
         <Row className={styles.policyLinks}>
           <Col xs={12} sm={2}>
-            <span className="footerLink">© {copyYear} WSO2 LLC</span>
+            <span className="footerLink">© {copyYear} Choreo Labs LLC</span>
           </Col>
           <Col xs={12} sm={10}>
             <ul>

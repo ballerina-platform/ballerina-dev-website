@@ -128,7 +128,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Sync Google Drive files to Microsoft OneDrive"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

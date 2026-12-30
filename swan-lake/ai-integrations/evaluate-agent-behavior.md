@@ -61,7 +61,7 @@ To complete this guide, you need:
 
 3. A text editor.
 
-    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://wso2.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
+    >**Tip:** Preferably, <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code</a> with the <a href="https://choreolabs.com/ballerina/vscode/docs/" target="_blank">Ballerina extension</a> installed.
 
 4. A command terminal.
 
@@ -220,7 +220,7 @@ Put the turns of a multi-turn conversation in the same thread, in order. The eva
 
 >**Tip:** Cover each rule in the system prompt with at least one thread, and add a thread for every bug that you fix. Keep the dataset small enough to run on every pull request; a few dozen threads is usually enough to catch regressions.
 
->**Info: Requires tooling.** WSO2 Integrator can create evalsets from chat sessions with the agent. Chat with the agent in the **Agent Chat** panel, export the session traces to an evalset in the **Evalset Viewer**, and edit the messages, turns, and tool calls there. WSO2 Integrator saves evalsets as `<name>.evalset.json` files in `tests/resources/evalsets/`. It can also create the evaluation function in a visual designer and show a history of pass rates. See [Evaluations](https://wso2.com/integration-platform/docs/genai/develop/agents/evaluations) in the WSO2 Integrator documentation. The rest of this guide does not depend on these tools.
+>**Info: Requires tooling.** WSO2 Integrator can create evalsets from chat sessions with the agent. Chat with the agent in the **Agent Chat** panel, export the session traces to an evalset in the **Evalset Viewer**, and edit the messages, turns, and tool calls there. WSO2 Integrator saves evalsets as `<name>.evalset.json` files in `tests/resources/evalsets/`. It can also create the evaluation function in a visual designer and show a history of pass rates. See [Evaluations](https://choreolabs.com/integration-platform/docs/saas/develop-and-test/integration-artifacts/ai-integrations/agents/evaluations) in the WSO2 Integrator documentation. The rest of this guide does not depend on these tools.
 
 ### Get the execution trace of a run
 
@@ -1217,4 +1217,4 @@ message must not be empty
 - [Group tests](/learn/by-example/testerina-group-tests/) — Ballerina by Example
 - [Mocking objects](/learn/by-example/testerina-mocking-objects/) — Ballerina by Example
 - [`ballerina/ai` module](https://lib.ballerina.io/ballerina/ai/latest/) — API documentation
-- [Evaluations](https://wso2.com/integration-platform/docs/genai/develop/agents/evaluations) — WSO2 Integrator documentation
+- [Evaluations](https://choreolabs.com/integration-platform/docs/saas/develop-and-test/integration-artifacts/ai-integrations/agents/evaluations) — WSO2 Integrator documentation

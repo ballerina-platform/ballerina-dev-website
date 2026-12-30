@@ -39,7 +39,7 @@ export default function UseCasesPage() {
           name="description"
           content="Explore a comprehensive list of use cases for the Ballerina programming language, designed for seamless integration and orchestration of distributed systems."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

@@ -113,7 +113,7 @@ export default function Learn({ samples, content }) {
           name="description"
           content="Update price book in Salesforce for each new message in Kafka"
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"

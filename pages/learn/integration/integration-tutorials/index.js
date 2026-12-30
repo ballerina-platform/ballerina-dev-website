@@ -83,7 +83,7 @@ export default function Learn() {
           name="description"
           content="Step-by-step guides on how you can develop your integration scenarios in Ballerina."
         />
-        <meta name="author" content="WSO2 LLC" />
+        <meta name="author" content="Choreo Labs LLC" />
         <meta
           name="keywords"
           content="ballerina, learn, documentation, docs, programming language"
